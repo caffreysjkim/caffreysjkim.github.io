@@ -44,14 +44,17 @@
         return;
       }
       listEl.innerHTML = filtered.map((p) => `
-        <a class="post-card" href="post.html?slug=${encodeURIComponent(p.slug)}">
-          <div class="post-meta">
-            <span class="post-cat">${esc(p.category)}</span>
-            <span>${esc(p.date)}</span>
-            ${p.readTime ? `<span>· ${esc(p.readTime)}</span>` : ""}
+        <a class="post-card${p.cover ? " has-thumb" : ""}" href="post.html?slug=${encodeURIComponent(p.slug)}">
+          ${p.cover ? `<div class="post-thumb"><img src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.title)}" loading="lazy"></div>` : ""}
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-cat">${esc(p.category)}</span>
+              <span>${esc(p.date)}</span>
+              ${p.readTime ? `<span>· ${esc(p.readTime)}</span>` : ""}
+            </div>
+            <h2>${esc(p.title)}</h2>
+            <p>${esc(p.excerpt)}</p>
           </div>
-          <h2>${esc(p.title)}</h2>
-          <p>${esc(p.excerpt)}</p>
         </a>
       `).join("");
     }
@@ -83,8 +86,19 @@
       if (block.type === "ul") {
         return `<ul>${(block.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
       }
+      if (block.type === "image") {
+        const cap = block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : "";
+        return `<figure class="article-figure"><img src="${esc(block.src)}" alt="${esc(block.alt)}" loading="lazy">${cap}</figure>`;
+      }
       return `<p>${esc(block.text)}</p>`;
     }).join("");
+    const coverHtml = post.cover
+      ? `
+      <figure class="article-figure article-cover-figure">
+        <img class="article-cover" src="${esc(post.cover)}" alt="${esc(post.coverAlt || post.title)}">
+        ${post.coverCaption ? `<figcaption>${esc(post.coverCaption)}</figcaption>` : ""}
+      </figure>`
+      : "";
     const tagsHtml = (post.tags || []).length
       ? `<div class="tag-row">${post.tags.map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}</div>`
       : "";
@@ -97,7 +111,7 @@
         </div>
         <h1>${esc(post.title)}</h1>
         <p class="lead">${esc(post.excerpt)}</p>
-      </header>
+      </header>${coverHtml}
       <div class="article-content">${bodyHtml}</div>
       ${tagsHtml}
     `;
