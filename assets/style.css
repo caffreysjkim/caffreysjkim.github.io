@@ -272,6 +272,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 15.5px;
   line-height: 1.7;
 }
+.article-content .link-list {
+  list-style: none;
+  margin: -4px 0 26px;
+  padding-left: 0;
+}
+.article-content .link-list li {
+  margin-bottom: 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.article-content .link-list a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+.article-content .link-list a:hover { color: var(--text); }
 .article-content blockquote {
   margin: 24px 0;
   padding: 16px 20px;

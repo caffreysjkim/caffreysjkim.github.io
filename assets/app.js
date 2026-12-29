@@ -86,6 +86,12 @@
       if (block.type === "ul") {
         return `<ul>${(block.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
       }
+      if (block.type === "links") {
+        return `<ul class="link-list">${(block.items || []).map((l) => {
+          const href = /^https?:\/\//.test(l.url || "") ? l.url : "#";
+          return `<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(l.label || l.url)}</a></li>`;
+        }).join("")}</ul>`;
+      }
       if (block.type === "image") {
         const cap = block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : "";
         return `<figure class="article-figure"><img src="${esc(block.src)}" alt="${esc(block.alt)}" loading="lazy">${cap}</figure>`;
