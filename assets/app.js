@@ -39,13 +39,23 @@
     const filtersEl = document.getElementById("catFilters");
     let activeCat = "all";
 
-    // 카테고리 칩은 BLOG_POSTS에 실제로 존재하는 카테고리에서 중복 없이, 처음 등장한 순서대로 생성
+    // 카테고리 칩은 BLOG_POSTS에 실제로 존재하는 카테고리에서 중복 없이 생성
+    // 새 글이 맨 앞에 추가되어도 기존 칩 순서가 바뀌지 않도록 고정 순서를 먼저 적용한다.
+    const CATEGORY_ORDER = ["미스터리·미제사건", "일상·날씨", "괴담·SCP"];
     function renderCategoryChips() {
       if (!filtersEl) return;
       const categories = [];
       posts.forEach((p) => {
         const cat = String(p.category || "").trim();
         if (cat && !categories.includes(cat)) categories.push(cat);
+      });
+      categories.sort((a, b) => {
+        const ia = CATEGORY_ORDER.indexOf(a);
+        const ib = CATEGORY_ORDER.indexOf(b);
+        if (ia === -1 && ib === -1) return 0;
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
       });
       filtersEl.innerHTML = [`<button class="chip${activeCat === "all" ? " active" : ""}" data-cat="all" type="button">전체</button>`]
         .concat(categories.map((cat) => `<button class="chip${activeCat === cat ? " active" : ""}" data-cat="${esc(cat)}" type="button">${esc(cat)}</button>`))
