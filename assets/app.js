@@ -36,9 +36,24 @@
   // Index page
   const listEl = document.getElementById("postList");
   if (listEl) {
+    const filtersEl = document.getElementById("catFilters");
     let activeCat = "all";
+
+    // 카테고리 칩은 BLOG_POSTS에 실제로 존재하는 카테고리에서 중복 없이, 처음 등장한 순서대로 생성
+    function renderCategoryChips() {
+      if (!filtersEl) return;
+      const categories = [];
+      posts.forEach((p) => {
+        const cat = String(p.category || "").trim();
+        if (cat && !categories.includes(cat)) categories.push(cat);
+      });
+      filtersEl.innerHTML = [`<button class="chip${activeCat === "all" ? " active" : ""}" data-cat="all" type="button">전체</button>`]
+        .concat(categories.map((cat) => `<button class="chip${activeCat === cat ? " active" : ""}" data-cat="${esc(cat)}" type="button">${esc(cat)}</button>`))
+        .join("");
+    }
+
     function renderList() {
-      const filtered = activeCat === "all" ? posts : posts.filter((p) => p.category === activeCat);
+      const filtered = activeCat === "all" ? posts : posts.filter((p) => String(p.category || "").trim() === activeCat);
       if (!filtered.length) {
         listEl.innerHTML = `<div class="empty-msg">아직 이 카테고리에 올라온 글이 없습니다. 곧 첫 기록이 올라올 예정이에요.</div>`;
         return;
@@ -58,15 +73,18 @@
         </a>
       `).join("");
     }
+    renderCategoryChips();
     renderList();
 
-    document.querySelectorAll("#catFilters .chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCat = btn.dataset.cat;
-        document.querySelectorAll("#catFilters .chip").forEach((b) => b.classList.toggle("active", b === btn));
+    if (filtersEl) {
+      filtersEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip");
+        if (!btn || !filtersEl.contains(btn)) return;
+        activeCat = btn.dataset.cat || "all";
+        filtersEl.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn));
         renderList();
       });
-    });
+    }
   }
 
   // Post page
@@ -74,12 +92,22 @@
   if (articleEl) {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("slug");
-    const post = posts.find((p) => p.slug === slug) || posts[0];
-    if (!post) {
-      articleEl.innerHTML = `<p class="empty-msg">글을 찾을 수 없습니다.</p>`;
+    const blogTitle = (window.BLOG_CONFIG && window.BLOG_CONFIG.title) || "Commander's Log";
+    if (!slug) {
+      window.location.replace("index.html");
       return;
     }
-    document.title = `${post.title} — ${(window.BLOG_CONFIG && window.BLOG_CONFIG.title) || "Commander's Log"}`;
+    const post = posts.find((p) => p.slug === slug);
+    if (!post) {
+      document.title = `글을 찾을 수 없음 — ${blogTitle}`;
+      articleEl.innerHTML = `
+        <div class="not-found">
+          <p class="empty-msg">존재하지 않거나 삭제된 글입니다.</p>
+          <a class="not-found-link" href="index.html">홈으로 돌아가기 →</a>
+        </div>`;
+      return;
+    }
+    document.title = `${post.title} — ${blogTitle}`;
     const bodyHtml = (post.content || []).map((block) => {
       if (block.type === "h2") return `<h2>${esc(block.text)}</h2>`;
       if (block.type === "blockquote") return `<blockquote>${esc(block.text)}</blockquote>`;

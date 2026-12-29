@@ -194,6 +194,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--muted);
   font-size: 15px;
 }
+.not-found {
+  padding: 24px 0 48px;
+}
+.not-found .empty-msg {
+  padding: 0 0 14px;
+}
+.not-found-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.not-found-link:hover { opacity: 0.72; }
 
 .article-wrap {
   padding-top: 32px;
