@@ -1,6 +1,6 @@
 window.BLOG_CONFIG = {
-  title: "커맨더의 로그",
-  subtitle: "Commander's Log"
+  title: "Commander's Log",
+  subtitle: ""
 };
 
 window.BLOG_POSTS = [

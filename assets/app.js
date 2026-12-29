@@ -76,7 +76,7 @@
       articleEl.innerHTML = `<p class="empty-msg">글을 찾을 수 없습니다.</p>`;
       return;
     }
-    document.title = `${post.title} — ${(window.BLOG_CONFIG && window.BLOG_CONFIG.title) || "커맨더의 로그"}`;
+    document.title = `${post.title} — ${(window.BLOG_CONFIG && window.BLOG_CONFIG.title) || "Commander's Log"}`;
     const bodyHtml = (post.content || []).map((block) => {
       if (block.type === "h2") return `<h2>${esc(block.text)}</h2>`;
       if (block.type === "blockquote") return `<blockquote>${esc(block.text)}</blockquote>`;
