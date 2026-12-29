@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>커맨더의 로그 — Commander's Log</title>
+  <meta name="description" content="운동, 동네, 밤하늘, 괴담, 마케팅과 AI 일상을 담백하게 기록하는 개인 매거진">
+  <meta property="og:title" content="커맨더의 로그 — Commander's Log">
+  <meta property="og:description" content="운동, 동네, 밤하늘, 괴담, 마케팅과 AI 일상을 담백하게 기록하는 개인 매거진">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-main" id="blogTitle">커맨더의 로그</span>
+        <span class="brand-sub" id="blogSub">Commander's Log</span>
+      </a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="테마 전환">다크</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>거창한 말 대신,<br>직접 해 본 것들만 남깁니다.</h1>
+      <p>유도 매트 위에서의 루틴, 양주 옥정동 동네 기록, 밤하늘 천체사진, 새벽의 괴담과 SCP, 그리고 마케터가 AI와 일하며 바뀐 일상들.</p>
+      <div class="filters" id="catFilters" aria-label="카테고리 필터">
+        <button class="chip active" data-cat="all" type="button">전체</button>
+        <button class="chip" data-cat="마케팅·AI" type="button">마케팅·AI</button>
+        <button class="chip" data-cat="유도·운동" type="button">유도·운동</button>
+        <button class="chip" data-cat="옥정동·일상" type="button">옥정동·일상</button>
+        <button class="chip" data-cat="천체사진" type="button">천체사진</button>
+        <button class="chip" data-cat="괴담·SCP" type="button">괴담·SCP</button>
+      </div>
+    </section>
+
+    <section class="post-list" id="postList" aria-label="글 목록"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 <span id="footerName">커맨더의 로그</span></span>
+      <span>Written with Rosie · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="assets/posts.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
