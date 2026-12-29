@@ -57,6 +57,7 @@ window.BLOG_POSTS = [
         "자다 깨는 날이 잦다면 — 주 3회 이상, 3개월 이상 잠들기가 어렵다면 만성 불면증 기준에 해당할 수 있다. 2016년 미국내과학회(ACP)는 만성 불면증의 일차 치료로 약이 아니라 수면 인지행동치료(CBT-I)를 권고했다."
       ]},
       { type: "p", text: "무엇보다, 밤에 커진 걱정은 그 크기를 유지한 채 아침으로 넘어오지 않는다. 해가 뜨면 우리는 다시 전두엽이 일하는 시간으로 돌아온다. 어젯밤 그토록 진지했던 결론을 아침에 다시 읽고 '어제 내가 왜 이랬지' 싶었다면, 그것은 의지의 문제가 아니라 뇌의 시간표였을 가능성이 크다." },
+      { type: "p", text: "※ 밤마다 걱정과 절망감이 커져 잠들기 어렵거나 스스로를 해칠 생각이 든다면 혼자 견디지 말고 도움을 요청하자. 보건복지부 자살예방 상담전화 109는 24시간 운영되고, 정신건강 상담전화 1577-0199도 있다." },
       { type: "blockquote", text: "자정이 지나면 생각은 깊어지는 게 아니라, 걸러지는 것 없이 흘러넘친다. 중요한 결정은 아침의 나에게 맡기자." },
       { type: "h2", text: "출처 및 더 읽기" },
       { type: "p", text: "이 글의 수치와 인용은 아래 논문과 기관 보도자료에 보고된 내용만 사용했다. 수면은 사람마다 다르고, 이 글은 진단이나 치료를 대신하지 않는다." },
@@ -71,7 +72,8 @@ window.BLOG_POSTS = [
         { label: "Yoo et al. (2007), The human emotional brain without sleep — a prefrontal amygdala disconnect — Current Biology", url: "https://www.cell.com/current-biology/fulltext/S0960-9822(07)01783-6" },
         { label: "Wieth & Zacks (2011), Time of day effects on problem solving: When the non-optimal is optimal — Thinking & Reasoning", url: "https://www.tandfonline.com/doi/full/10.1080/13546783.2011.625663" },
         { label: "Shekleton et al. (2013), Improved Neurobehavioral Performance during the Wake Maintenance Zone — J Clin Sleep Med (PMC3601314)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3601314/" },
-        { label: "American College of Physicians (2016) — ACP recommends CBT-I as initial treatment for chronic insomnia", url: "https://www.acponline.org/acp-newsroom/acp-recommends-cognitive-behavioral-therapy-as-initial-treatment-for-chronic-insomnia" }
+        { label: "American College of Physicians (2016) — ACP recommends CBT-I as initial treatment for chronic insomnia", url: "https://www.acponline.org/acp-newsroom/acp-recommends-cognitive-behavioral-therapy-as-initial-treatment-for-chronic-insomnia" },
+        { label: "보건복지부 (2024-01-02) — 자살예방 상담전화, 1월 1일부터 109로 통합 운영", url: "https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1479607&mid=a10503000000" }
       ]}
     ]
   },
