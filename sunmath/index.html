@@ -1,0 +1,1783 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF9E8">
+<title>썬수학 — 상담 신청</title>
+<style>
+:root{
+  color-scheme: light;
+  --orange:#F44E00;
+  --orange-deep:#D93D00;
+  --orange-fill:#CE3A00;
+  --orange-text:#C43A00;
+  --yellow:#FFD21E;
+  --yellow-soft:#FFF0A8;
+  --cream:#FFF9E8;
+  --card:#FFFFFF;
+  --line:#F4B18E;
+  --line-soft:#F2D3B8;
+  --ink:#1E1712;
+  --muted:#6E5A4E;
+  --field-bg:#FFFDF7;
+  --input-line:#EDC4A6;
+  --danger:#B3261E;
+  --danger-bg:#FFF1EF;
+  --shadow:0 8px 22px rgba(196,58,0,.07);
+  --font-body:Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-title:Jua, "Black Han Sans", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;background:var(--cream)}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(130% 340px at 50% 0%, #FFE9AE 0%, rgba(255,233,174,0) 100%), var(--cream);
+  color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(100px + env(safe-area-inset-bottom));
+  font-variant-numeric:tabular-nums;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,249,232,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(244,177,142,.5)}
+.topbar-in{max-width:560px;margin:0 auto;height:58px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-brand{display:flex;align-items:center;gap:6px;min-height:44px}
+.top-brand svg{width:34px;height:21px;display:block;flex:none}
+.top-brand b{font-family:var(--font-title);font-weight:700;font-size:23px;color:var(--orange);letter-spacing:.5px;line-height:1}
+.top-call{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 13px;border-radius:999px;background:#FFE7D6;color:#9C3000;font-weight:800;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.top-call svg{width:16px;height:16px;flex:none}
+
+.wrap{max-width:560px;margin:0 auto;padding:10px 16px 8px}
+.panel{padding-top:6px}
+
+/* hero */
+.hero{position:relative;border-radius:28px;background:linear-gradient(168deg,#F44E00 0%,#E54200 42%,#C83500 100%);color:#fff;padding:26px 18px 20px;text-align:center;overflow:hidden;box-shadow:0 14px 30px rgba(196,58,0,.22)}
+.hero::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(255,255,255,.5);border-radius:22px;pointer-events:none}
+.hero-inner{position:relative}
+.sun-logo{width:128px;height:77px;display:block;margin:0 auto 2px}
+.brand{font-family:var(--font-title);font-weight:700;font-size:46px;line-height:1.08;margin:0;letter-spacing:2px;color:#fff;text-shadow:0 2px 0 rgba(150,40,0,.35)}
+.tagline{margin:10px 0 0;font-size:16.5px;font-weight:800;color:#FFF6D2;letter-spacing:-.2px;line-height:1.4}
+.hero-sub{margin:6px 0 0;font-size:13.5px;font-weight:700;color:#FFF1D6}
+.hero-cta{display:flex;gap:10px;margin-top:18px}
+.hbtn{flex:1;min-height:50px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:15.5px;font-weight:800;text-decoration:none;transition:transform .08s ease}
+.hbtn:active{transform:scale(.97)}
+.hbtn svg{width:18px;height:18px;flex:none}
+.hbtn-solid{background:#fff;color:#B53500;box-shadow:0 3px 0 rgba(140,40,0,.35)}
+.hbtn-line{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.72)}
+
+/* section heads */
+.sec-head{margin:22px 4px 12px}
+.sec-head-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.sec-title{font-family:var(--font-title);font-weight:700;font-size:26px;line-height:1.2;margin:0;color:var(--ink)}
+.sec-sub{margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.badge{display:inline-flex;align-items:center;min-height:26px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap}
+.badge-soon{background:var(--yellow-soft);color:#7A4200}
+.badge-admin{background:#FFE3D1;color:#9C3000}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:12px}
+
+/* form */
+.field{margin-bottom:16px}
+.flabel{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px;line-height:1.3}
+.req{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--yellow-soft);color:#7A4200;font-size:11px;font-weight:800}
+.opt{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#F3E7DA;color:var(--muted);font-size:11px;font-weight:700}
+input[type=text],input[type=tel],input[type=password],input[type=number],textarea{
+  width:100%;min-height:50px;border:1.5px solid var(--input-line);border-radius:14px;background:var(--field-bg);
+  padding:12px 14px;font-size:16px;font-weight:600;color:var(--ink);appearance:none;-webkit-appearance:none;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+textarea{min-height:96px;resize:vertical;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#9A8474;font-weight:500}
+input:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,78,0,.16);background:#fff}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--danger);background:#FFFBFB}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.err{margin:7px 2px 0;font-size:12.5px;font-weight:700;color:var(--danger);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #EDC4A6;background:var(--field-bg);color:#4B392E;font-size:14px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:background .12s,border-color .12s,color .12s,transform .08s;user-select:none}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--orange-fill);border-color:var(--orange-fill);color:#fff;box-shadow:0 2px 0 #992B00}
+.chip-sm{font-size:13px;padding:0 12px}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two-col .field{margin-bottom:12px}
+
+.consent{border:1.5px solid var(--line-soft);background:var(--cream);border-radius:16px;padding:4px 12px 8px;margin:4px 0 16px}
+.consent.invalid{border-color:var(--danger);background:var(--danger-bg)}
+.consent-row{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;padding-top:4px}
+.cb{position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:44px;height:44px;opacity:0;margin:0;cursor:pointer}
+.cb-box{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid #DE8B5B;background:#fff;display:inline-flex;align-items:center;justify-content:center;transition:background .12s,border-color .12s}
+.cb-box svg{width:15px;height:15px;opacity:0;color:#fff}
+.cb:checked + .cb-box{background:var(--orange);border-color:var(--orange)}
+.cb:checked + .cb-box svg{opacity:1}
+.cb:focus-visible + .cb-box{outline:3px solid var(--orange);outline-offset:2px}
+.consent-txt{font-size:14px;font-weight:700;color:var(--ink);line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.consent-desc{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.consent-more{margin-top:2px;border-top:1px dashed #EBCFB6}
+.consent-more summary{list-style:none;display:flex;align-items:center;min-height:44px;font-size:13px;font-weight:800;color:var(--orange-text);cursor:pointer}
+.consent-more summary::-webkit-details-marker{display:none}
+.consent-more summary::before{content:"+";display:inline-block;width:16px;font-size:16px;font-weight:800}
+.consent-more[open] summary::before{content:"−"}
+.consent-more p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+.btn-primary{width:100%;min-height:56px;border:none;border-radius:16px;background:linear-gradient(180deg,#F25406 0%,#DE4200 100%);color:#fff;font-family:var(--font-title);font-weight:700;font-size:19px;letter-spacing:.3px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 #B53200;transition:transform .08s ease, box-shadow .08s ease}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #B53200}
+.btn-primary svg{width:20px;height:20px}
+.form-note{margin:12px 0 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+
+/* done */
+.done-card{text-align:center;padding:26px 16px 18px;margin-top:6px}
+.done-sun{width:86px;height:52px;margin:0 auto 4px;display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+.done-title{font-family:var(--font-title);font-weight:700;font-size:26px;margin:6px 0 0;color:var(--ink);outline:none}
+.done-sub{margin:8px 4px 0;font-size:14px;color:var(--muted);line-height:1.6}
+.summary{text-align:left;background:var(--cream);border:1px solid var(--line-soft);border-radius:16px;padding:4px 14px;margin:18px 0 16px}
+.sum-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #EBCFB6;font-size:14px}
+.sum-row:last-child{border-bottom:none}
+.sum-k{flex:none;width:76px;color:var(--muted);font-weight:700;font-size:13px;padding-top:1px}
+.sum-v{flex:1;min-width:0;font-weight:700;color:var(--ink);word-break:break-word;white-space:pre-wrap}
+.done-actions{display:flex;flex-direction:column;gap:10px}
+.btn-sms{min-height:54px;border-radius:16px;background:var(--orange-fill);color:#fff;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 4px 0 #992B00;transition:transform .08s}
+.btn-sms:active{transform:translateY(2px);box-shadow:0 2px 0 #992B00}
+.btn-sms svg{width:19px;height:19px;flex:none}
+.btn-ghost{min-height:50px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--orange-text);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.btn-ghost:active{transform:scale(.98)}
+.btn-ghost svg{width:18px;height:18px;flex:none}
+.btn-text{min-height:44px;border:none;background:none;color:var(--muted);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.done-note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* info card */
+.info-card{margin-top:16px}
+.card-title{font-family:var(--font-title);font-weight:700;font-size:21px;margin:0 0 8px;color:var(--ink)}
+.info-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
+.info-row + .info-row{border-top:1px dashed #EBCFB6}
+.info-ic{flex:none;width:22px;height:22px;margin-top:2px;color:var(--orange-text);display:inline-flex}
+.info-ic svg{width:22px;height:22px}
+.info-k{font-size:12px;font-weight:800;color:var(--muted);line-height:1.3}
+.info-v{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5;margin-top:1px}
+.info-actions{display:flex;gap:8px;margin:2px 0 4px 32px}
+.btn-soft{flex:1;min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--cream);color:var(--orange-text);font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:0 8px}
+.btn-soft svg{width:16px;height:16px;flex:none}
+.btn-soft:active{transform:scale(.97)}
+.info-note{margin:6px 0 0;padding-top:10px;border-top:1px dashed #EBCFB6;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* grade lookup */
+.lookup-card .field{margin-bottom:12px}
+.demo-pick{margin-top:14px;padding-top:12px;border-top:1px dashed #EBCFB6;display:flex;flex-direction:column;gap:8px}
+.demo-label{font-size:12.5px;font-weight:800;color:var(--muted)}
+.demo-btns{display:flex;flex-wrap:wrap;gap:8px}
+.result-card{margin-top:14px}
+.stu-head{display:flex;align-items:center;gap:10px}
+.stu-sun{width:44px;height:27px;flex:none;display:block}
+.stu-name{font-family:var(--font-title);font-weight:700;font-size:22px;line-height:1.2;color:var(--ink)}
+.stu-meta{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;padding:10px 6px;text-align:center}
+.stat-k{font-size:11.5px;font-weight:800;color:var(--muted)}
+.stat-v{font-family:var(--font-title);font-weight:700;font-size:23px;line-height:1.25;color:var(--orange-text);margin-top:2px}
+.stat-v small{font-family:var(--font-body);font-size:12px;font-weight:800;margin-left:1px}
+.chart-block{margin-top:16px}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.chart-head h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.chart-unit{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.chart{display:block;width:100%;height:auto;margin-top:6px}
+.comment-card{margin-top:14px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px}
+.comment-head{display:flex;align-items:center;gap:6px;font-family:var(--font-title);font-weight:700;font-size:17px;color:var(--ink)}
+.comment-head svg{width:26px;height:16px;flex:none}
+.comment-text{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:#2C211A;font-weight:600}
+.comment-sign{margin-top:8px;text-align:right;font-size:12.5px;font-weight:800;color:var(--muted)}
+.rec-more{margin-top:12px;border-top:1px dashed #EBCFB6;padding-top:2px}
+.rec-more summary{list-style:none;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:800;color:var(--orange-text);cursor:pointer}
+.rec-more summary::-webkit-details-marker{display:none}
+.rec-more summary::before{content:"+";width:16px;font-size:15px;font-weight:800}
+.rec-more[open] summary::before{content:"−"}
+.rec-list{list-style:none;margin:0;padding:0}
+.rec-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-top:1px dashed #EBCFB6;font-size:13.5px;font-weight:600}
+.rec-list li b{color:var(--orange-text);font-weight:800;white-space:nowrap}
+.foot-note{margin:14px 4px 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+/* admin */
+.sub-head{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 10px}
+.sub-title{margin:0;font-size:16.5px;font-weight:800;color:var(--ink)}
+.count-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--yellow-soft);color:#7A4200;font-size:12px;font-weight:800}
+.ccard{padding:14px 14px 12px}
+.ccard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ccard-name{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.grade-pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--yellow-soft);color:#7A4200;font-size:11.5px;font-weight:800;white-space:nowrap}
+.status-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none}
+.status-badge.s-new{background:var(--yellow-soft);color:#7A4200}
+.status-badge.s-contacted{background:#FFE3D1;color:#9C3000}
+.status-badge.s-booked{background:var(--orange-fill);color:#fff}
+.tel-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15.5px;font-weight:800;color:var(--orange-text);text-decoration:none}
+.tel-link svg{width:16px;height:16px;flex:none}
+.meta-row{display:flex;gap:8px;padding:4px 0;font-size:13.5px;line-height:1.5}
+.meta-k{flex:none;width:64px;color:var(--muted);font-weight:700;font-size:12.5px;padding-top:2px}
+.meta-v{flex:1;min-width:0;font-weight:700;color:var(--ink)}
+.mini-chip{display:inline-block;padding:2px 8px;margin:0 4px 4px 0;border-radius:999px;background:var(--cream);border:1px solid var(--line-soft);font-size:12px;font-weight:700;color:#5C4638}
+.ccard-memo{margin:8px 0 0;padding:10px 12px;background:var(--cream);border-radius:12px;font-size:13.5px;line-height:1.6;color:#3A2C23;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.ccard-foot{margin-top:8px;padding-top:8px;border-top:1px dashed #EBCFB6;display:flex;flex-direction:column;gap:6px}
+.ccard-time{font-size:12px;color:var(--muted);font-weight:700}
+.ccard-actions{display:flex;align-items:center;gap:8px}
+.sel-wrap{position:relative;flex:1;min-width:0;max-width:170px;color:#7A5B48}
+.sel-wrap::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.status-sel{width:100%;min-height:44px;border-radius:12px;border:1.5px solid #EDC4A6;background:var(--field-bg);padding:0 32px 0 12px;font-size:13.5px;font-weight:800;color:var(--ink);appearance:none;-webkit-appearance:none;outline:none}
+.status-sel:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,78,0,.16)}
+.mini-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:800;white-space:nowrap}
+.mini-ghost{color:#8A4A2A;border-color:var(--line-soft);background:#fff}
+.mini-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.ccard-actions .mini-ghost{margin-left:auto}
+.del-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed #EBCFB6}
+.del-row span{flex:1;min-width:120px;font-size:13px;font-weight:700;color:var(--ink)}
+.empty-card{text-align:center;padding:26px 16px}
+.empty-title{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.empty-sub{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+
+.list-card{padding:4px 14px}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:11px 0;border-bottom:1px dashed #EBCFB6}
+.rec:last-child{border-bottom:none}
+.rec-main{flex:1;min-width:0}
+.rec-line1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rec-name{font-size:14.5px;font-weight:800;color:var(--ink)}
+.rec-pin{font-size:12px;font-weight:800;color:var(--muted);background:var(--cream);border:1px solid var(--line-soft);border-radius:8px;padding:1px 6px}
+.tag-demo{font-size:10.5px;font-weight:800;color:#7A4200;background:var(--yellow-soft);border-radius:999px;padding:2px 7px}
+.tag-new{font-size:10.5px;font-weight:800;color:#5C4638;background:#EFE3D6;border-radius:999px;padding:2px 7px}
+.rec-line2{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+.rec-right{display:flex;align-items:center;gap:6px;flex:none}
+.rec-score{font-size:16px;font-weight:800;color:var(--orange-text);min-width:44px;text-align:right}
+.rec-delask{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:2px}
+.rec-delask span{flex:1;min-width:120px;font-size:13px;font-weight:700}
+
+/* footer */
+.foot{margin:22px 6px 6px;text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.foot b{font-weight:800;color:#5C4638}
+.nowrap{white-space:nowrap}
+
+/* bottom tab bar */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:40;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,251,242,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #F2D3B8;border-radius:20px 20px 0 0;box-shadow:0 -8px 22px rgba(120,50,0,.08)}
+.tabbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:none;background:transparent;border-radius:16px;color:#7B6659;font-size:12px;font-weight:800;padding:4px 2px}
+.tabbtn svg{width:23px;height:23px;flex:none}
+.tabbtn.is-on{color:var(--orange-text);background:#FFEFE3}
+.tabbtn:active{transform:scale(.97)}
+.tab-dot{position:absolute;top:5px;left:calc(50% + 7px);min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--orange-fill);color:#fff;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,8px);max-width:calc(100% - 40px);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 실제 운영(연동) 모드 */
+.badge-live{background:#E4F3DC;color:#2C6B1F}
+button:disabled{opacity:.6;cursor:default}
+.admin-session{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px;padding:8px 10px 8px 14px;border-radius:14px;background:#FFF0D6;border:1px solid var(--line-soft);font-size:12.5px;font-weight:800;color:#7A4200}
+.admin-session span{min-width:0}
+.loading-line{margin:0;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)}
+
+@media (max-width:360px){
+  .brand{font-size:40px}
+  .two-col{grid-template-columns:1fr}
+  .top-call{font-size:12.5px;padding:0 10px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-brand">
+      <svg viewBox="0 0 140 84" aria-hidden="true"><path d="M23 74L9 74 M25.3 59.5L12 55.1 M32 46.4L20.6 38.1 M42.4 36L34.1 24.6 M55.5 29.3L51.1 16 M70 27L70 13 M84.5 29.3L88.9 16 M97.6 36L105.9 24.6 M108 46.4L119.4 38.1 M114.7 59.5L128 55.1 M117 74L131 74" fill="none" stroke="#FFA000" stroke-width="9" stroke-linecap="round"/><path d="M32 74A38 38 0 0 1 108 74Z" fill="#FFD21E"/></svg>
+      <b>썬수학</b>
+    </div>
+    <a class="top-call" href="tel:010-9287-7810" aria-label="썬수학 전화 상담 010-9287-7810">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>010-9287-7810</span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= TAB 1 : 상담 신청 ================= -->
+  <section id="tab-consult" class="panel" role="tabpanel" aria-labelledby="tabbtn-consult">
+
+    <section class="hero" aria-label="썬수학 소개">
+      <div class="hero-inner">
+        <svg class="sun-logo" viewBox="0 0 140 84" role="img" aria-label="썬수학 해님 로고">
+          <path d="M23 74L9 74 M25.3 59.5L12 55.1 M32 46.4L20.6 38.1 M42.4 36L34.1 24.6 M55.5 29.3L51.1 16 M70 27L70 13 M84.5 29.3L88.9 16 M97.6 36L105.9 24.6 M108 46.4L119.4 38.1 M114.7 59.5L128 55.1 M117 74L131 74" fill="none" stroke="#FFD21E" stroke-width="8" stroke-linecap="round"/>
+          <path d="M32 74A38 38 0 0 1 108 74Z" fill="#FFD21E"/>
+        </svg>
+        <h1 class="brand">썬수학</h1>
+        <p class="tagline">아이의 속도대로 빛나는 수학, 썬수학</p>
+        <p class="hero-sub">원장 김미선 · 수학 교습소</p>
+        <div class="hero-cta">
+          <a class="hbtn hbtn-solid" href="tel:010-9287-7810">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>전화 상담</span>
+          </a>
+          <a class="hbtn hbtn-line" href="sms:010-9287-7810">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            <span>문자 문의</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="consultFormSec">
+      <div class="sec-head">
+        <h2 class="sec-title">상담 신청</h2>
+        <p class="sec-sub">아래 내용을 남겨 주시면 원장님이 직접 연락드려요.</p>
+      </div>
+
+      <form id="consultForm" class="card form-card" novalidate>
+        <div class="field">
+          <label class="flabel" for="c-name">학생 이름 <span class="req">필수</span></label>
+          <input id="c-name" type="text" maxlength="20" autocomplete="off" placeholder="예: 김민수">
+          <p class="err" id="c-name-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <div class="flabel" id="lbl-grade">학년 <span class="req">필수</span></div>
+          <div class="chips" role="group" aria-labelledby="lbl-grade" id="c-grade">
+            <button type="button" class="chip" data-group="grade" data-v="초1~3" aria-pressed="false">초1~3</button>
+            <button type="button" class="chip" data-group="grade" data-v="초4~6" aria-pressed="false">초4~6</button>
+            <button type="button" class="chip" data-group="grade" data-v="중1" aria-pressed="false">중1</button>
+            <button type="button" class="chip" data-group="grade" data-v="중2" aria-pressed="false">중2</button>
+            <button type="button" class="chip" data-group="grade" data-v="중3" aria-pressed="false">중3</button>
+            <button type="button" class="chip" data-group="grade" data-v="고1" aria-pressed="false">고1</button>
+            <button type="button" class="chip" data-group="grade" data-v="고2~3" aria-pressed="false">고2~3</button>
+          </div>
+          <p class="err" id="c-grade-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="c-school">학교명 <span class="opt">선택</span></label>
+          <input id="c-school" type="text" maxlength="24" autocomplete="off" placeholder="예: 옥정중학교">
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="c-phone">학부모 연락처 <span class="req">필수</span></label>
+          <input id="c-phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-1234-5678">
+          <p class="err" id="c-phone-err" hidden></p>
+        </div>
+
+        <div class="field">
+          <div class="flabel" id="lbl-areas">현재 고민·관심 영역 <span class="opt">복수 선택</span></div>
+          <div class="chips" role="group" aria-labelledby="lbl-areas" id="c-areas">
+            <button type="button" class="chip" data-group="areas" data-v="기초 다지기" aria-pressed="false">기초 다지기</button>
+            <button type="button" class="chip" data-group="areas" data-v="내신 대비" aria-pressed="false">내신 대비</button>
+            <button type="button" class="chip" data-group="areas" data-v="선행 학습" aria-pressed="false">선행 학습</button>
+            <button type="button" class="chip" data-group="areas" data-v="서술형·사고력" aria-pressed="false">서술형·사고력</button>
+            <button type="button" class="chip" data-group="areas" data-v="학습 습관" aria-pressed="false">학습 습관</button>
+            <button type="button" class="chip" data-group="areas" data-v="기타" aria-pressed="false">기타</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="flabel" id="lbl-time">희망 상담 요일·시간대 <span class="opt">선택</span></div>
+          <div class="chips" role="group" aria-labelledby="lbl-time" id="c-time">
+            <button type="button" class="chip" data-group="time" data-v="평일 오전" aria-pressed="false">평일 오전</button>
+            <button type="button" class="chip" data-group="time" data-v="평일 오후" aria-pressed="false">평일 오후</button>
+            <button type="button" class="chip" data-group="time" data-v="저녁(6시 이후)" aria-pressed="false">저녁(6시 이후)</button>
+            <button type="button" class="chip" data-group="time" data-v="토요일" aria-pressed="false">토요일</button>
+            <button type="button" class="chip" data-group="time" data-v="원장님 안내 따름" aria-pressed="false">원장님 안내 따름</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="c-memo">추가 메모 <span class="opt">선택</span></label>
+          <textarea id="c-memo" rows="3" maxlength="400" placeholder="아이의 학습 상황이나 궁금한 점을 자유롭게 적어 주세요."></textarea>
+        </div>
+
+        <div class="consent" id="consentBox">
+          <label class="consent-row" for="c-consent">
+            <input type="checkbox" class="cb" id="c-consent">
+            <span class="cb-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="consent-txt"><b>개인정보 수집·이용에 동의합니다</b> <span class="req">필수</span></span>
+          </label>
+          <p class="consent-desc">수집 항목: 학생 이름·학년·학교명(선택), 학부모 연락처, 관심 영역, 희망 상담 시간, 메모(선택)<br>이용 목적: 상담 접수 및 상담 안내 연락 · 보관 기간: 상담 완료 후 1년</p>
+          <details class="consent-more">
+            <summary>개인정보 수집·이용 전문 보기</summary>
+            <p>썬수학은 상담 신청 접수를 위해 아래와 같이 개인정보를 수집·이용합니다.<br>· 수집 항목: 학생 이름, 학년, 학교명(선택), 학부모 연락처, 관심 영역, 희망 상담 시간, 추가 메모(선택)<br>· 수집·이용 목적: 상담 접수, 일정 조율 및 상담 안내 연락<br>· 보관 기간: 상담 완료 후 1년까지 보관 후 지체 없이 파기<br>· 동의를 거부할 권리가 있으며, 거부 시 상담 신청이 제한될 수 있습니다.</p>
+          </details>
+          <p class="err" id="c-consent-err" hidden></p>
+        </div>
+
+        <button type="submit" class="btn-primary" id="consultSubmitBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+          <span>상담 신청 보내기</span>
+        </button>
+        <p class="form-note" id="consultFormNote">미리보기 시안 · 지금은 이 기기의 브라우저에만 저장됩니다.</p>
+      </form>
+    </section>
+
+    <section id="doneSec" hidden>
+      <div class="card done-card">
+        <svg class="done-sun" viewBox="0 0 140 84" aria-hidden="true"><path d="M23 74L9 74 M25.3 59.5L12 55.1 M32 46.4L20.6 38.1 M42.4 36L34.1 24.6 M55.5 29.3L51.1 16 M70 27L70 13 M84.5 29.3L88.9 16 M97.6 36L105.9 24.6 M108 46.4L119.4 38.1 M114.7 59.5L128 55.1 M117 74L131 74" fill="none" stroke="#FFB000" stroke-width="8" stroke-linecap="round"/><path d="M32 74A38 38 0 0 1 108 74Z" fill="#FFD21E"/></svg>
+        <h2 class="done-title" id="doneTitle" tabindex="-1">상담 신청이 접수되었어요!</h2>
+        <p class="done-sub">원장님이 확인한 뒤 남겨 주신 번호로 연락드립니다.<br>바로 전달하고 싶다면 아래 문자 보내기를 눌러 주세요.</p>
+
+        <div class="summary" id="doneSummary"></div>
+
+        <div class="done-actions">
+          <a class="btn-sms" id="smsSend" href="sms:010-9287-7810">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            <span>원장님께 문자(SMS)로 바로 보내기</span>
+          </a>
+          <button type="button" class="btn-ghost" id="copyConsultBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>신청 내용 복사</span>
+          </button>
+          <button type="button" class="btn-text" id="newConsultBtn">새 신청 작성</button>
+        </div>
+        <p class="done-note" id="doneNote">문자 앱이 열리면 내용을 확인한 뒤 전송해 주세요. 미리보기 시안에서는 이 기기에만 저장돼요.</p>
+      </div>
+    </section>
+
+    <section class="card info-card" aria-label="오시는 길 안내">
+      <h2 class="card-title">오시는 길 · 안내</h2>
+      <div class="info-row">
+        <span class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div>
+          <div class="info-k">주소</div>
+          <div class="info-v">양주시 옥정동로 185, 옥정레이크스카이 203호</div>
+        </div>
+      </div>
+      <div class="info-actions">
+        <button type="button" class="btn-soft" id="copyAddrBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>주소 복사</span>
+        </button>
+        <a class="btn-soft" href="tel:010-9287-7810">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>010-9287-7810</span>
+        </a>
+      </div>
+      <div class="info-row">
+        <span class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div>
+          <div class="info-k">상담 안내</div>
+          <div class="info-v">상담은 예약제로 운영돼요. 신청서를 남겨 주시면 접수 순서대로 원장님이 연락드립니다.</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <div>
+          <div class="info-k">원장</div>
+          <div class="info-v">김미선 원장 · 썬수학</div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= TAB 2 : 성적 조회 ================= -->
+  <section id="tab-grade" class="panel" role="tabpanel" aria-labelledby="tabbtn-grade" hidden>
+    <div class="sec-head">
+      <div class="sec-head-row">
+        <h2 class="sec-title">성적 조회</h2>
+        <span class="badge badge-soon" id="gradeBadge">준비 중 · 학부모 안전 조회 시안</span>
+      </div>
+      <p class="sec-sub">원장님이 등록한 월별 단원평가 점수와 코멘트를 확인하는 화면이에요.</p>
+    </div>
+
+    <div class="card lookup-card">
+      <div class="field">
+        <label class="flabel" for="g-name">학생 이름</label>
+        <input id="g-name" type="text" maxlength="20" autocomplete="off" placeholder="예: 김민수">
+      </div>
+      <div class="field">
+        <label class="flabel" for="g-pin">학부모 번호 뒤 4자리</label>
+        <input id="g-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리">
+      </div>
+      <p class="err" id="g-err" hidden></p>
+      <button type="button" class="btn-primary" id="gradeLookupBtn" style="margin-top:4px">성적 조회하기</button>
+      <div class="demo-pick" id="demoPick">
+        <span class="demo-label">시연용 예시 학생 불러오기</span>
+        <div class="demo-btns">
+          <button type="button" class="chip chip-sm" data-demo="김민수|1234">김민수 · 1234</button>
+          <button type="button" class="chip chip-sm" data-demo="이서연|5678">이서연 · 5678</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gradeResult" hidden></div>
+
+    <p class="foot-note" id="gradeFootNote">실제 운영 시에는 Google Sheets와 Apps Script(서버 인증)로 연결되어, 학생 이름과 번호 뒤 4자리가 맞을 때만 원장님이 등록한 성적이 조회됩니다.</p>
+  </section>
+
+  <!-- ================= TAB 3 : 원장님 관리 ================= -->
+  <section id="tab-admin" class="panel" role="tabpanel" aria-labelledby="tabbtn-admin" hidden>
+    <div class="sec-head">
+      <div class="sec-head-row">
+        <h2 class="sec-title">원장님 관리</h2>
+        <span class="badge badge-admin" id="adminBadge">미리보기 · 내부용</span>
+      </div>
+      <p class="sec-sub" id="adminSub">상담 신청 내역을 확인하고, 학생 성적을 등록하는 화면이에요.</p>
+    </div>
+
+    <div id="adminLogin" class="card" hidden>
+      <div class="field">
+        <label class="flabel" for="admin-key">원장님 번호 <span class="req">필수</span></label>
+        <input id="admin-key" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="원장님 전용 번호">
+      </div>
+      <p class="err" id="admin-err" hidden></p>
+      <button type="button" class="btn-primary" id="adminLoginBtn" style="margin-top:4px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span id="adminLoginLabel">원장님 로그인</span>
+      </button>
+      <p class="form-note">원장님 번호는 설치할 때 Apps Script의 ADMIN_KEY에 적은 번호예요.</p>
+    </div>
+
+    <div id="adminBody">
+    <div class="admin-session" id="adminSession" hidden>
+      <span>원장님으로 로그인되어 있어요</span>
+      <button type="button" class="mini-btn mini-ghost" id="adminLogout">로그아웃</button>
+    </div>
+
+    <div class="sub-head">
+      <h3 class="sub-title">상담 신청 내역</h3>
+      <span class="count-pill" id="consultCount">0건</span>
+    </div>
+    <div id="consultList" class="stack"></div>
+    <p class="foot-note" id="adminListNote" hidden>실제 운영 모드에서는 구글 시트의 ‘상담신청’ 탭에서도 상담 내역을 확인·수정·삭제할 수 있어요.</p>
+
+    <div class="sub-head">
+      <h3 class="sub-title">성적 기록 등록</h3>
+    </div>
+    <form id="gradeForm" class="card form-card" novalidate>
+      <div class="two-col">
+        <div class="field">
+          <label class="flabel" for="a-name">학생 이름 <span class="req">필수</span></label>
+          <input id="a-name" type="text" maxlength="20" autocomplete="off" placeholder="예: 김민수">
+        </div>
+        <div class="field">
+          <label class="flabel" for="a-pin">번호 뒤 4자리 <span class="req">필수</span></label>
+          <input id="a-pin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 1234">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label class="flabel" for="a-exam">시험명 <span class="req">필수</span></label>
+          <input id="a-exam" type="text" maxlength="30" autocomplete="off" placeholder="예: 1월 단원평가">
+        </div>
+        <div class="field">
+          <label class="flabel" for="a-score">점수 <span class="req">필수</span></label>
+          <input id="a-score" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="예: 92">
+        </div>
+      </div>
+      <div class="field">
+        <label class="flabel" for="a-comment">원장님 코멘트 <span class="opt">선택</span></label>
+        <textarea id="a-comment" rows="3" maxlength="400" placeholder="학생의 변화와 앞으로의 학습 방향을 적어 주세요."></textarea>
+      </div>
+      <p class="err" id="a-err" hidden></p>
+      <button type="submit" class="btn-primary" id="gradeSaveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M7 3v5h8"/><path d="M7 21v-7h10v7"/></svg>
+        <span id="gradeSaveLabel">성적 기록 저장</span>
+      </button>
+      <p class="form-note" id="gradeSaveNote">저장하면 ‘성적 조회’ 탭에 바로 반영돼요.</p>
+    </form>
+
+    <div class="sub-head">
+      <h3 class="sub-title" id="gradeListTitle">등록된 성적 기록</h3>
+      <span class="count-pill" id="gradeCount">0건</span>
+    </div>
+    <div id="gradeRecList" class="card list-card"></div>
+    <p class="foot-note" id="adminGradeNote" hidden>전체 성적 기록은 구글 시트의 ‘학생성적’ 탭에서 확인·수정할 수 있어요. 여기에는 이번에 새로 등록한 기록만 보여요.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>썬수학</b> · 양주시 옥정동로 185, 옥정레이크스카이 203호 · <span class="nowrap">010-9287-7810</span><br>
+    <span id="footNote">미리보기 시안 — 입력한 내용은 이 기기에만 저장됩니다.</span>
+  </footer>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="화면 전환" id="tabbar">
+  <button type="button" class="tabbtn is-on" role="tab" id="tabbtn-consult" aria-selected="true" aria-controls="tab-consult" data-tab="consult">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg>
+    <span>상담 신청</span>
+  </button>
+  <button type="button" class="tabbtn" role="tab" id="tabbtn-grade" aria-selected="false" aria-controls="tab-grade" data-tab="grade">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7"/><path d="M12 20V5"/><path d="M17 20v-10"/></svg>
+    <span>성적 조회</span>
+  </button>
+  <button type="button" class="tabbtn" role="tab" id="tabbtn-admin" aria-selected="false" aria-controls="tab-admin" data-tab="admin">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+    <span>원장님 관리</span>
+    <span class="tab-dot" id="tabDot" hidden></span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===== 설정 ===== */
+  // ★ Google Apps Script 웹앱을 배포하고 나오는 /exec 주소를 아래 한 줄에 넣으면
+  //    실제 운영 모드(상담 신청 → 구글 시트 저장 · 성적 조회 서버 인증 · 원장님 관리)로 자동 전환됩니다.
+  //    비워 두면 이 기기의 브라우저에만 저장되는 미리보기 시안 모드로 동작합니다.
+  var API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw2MH5GlQlpRb_2Qh3vAOcbX0bOXKCXpqijGkxzo-RTtBYXZpqSnzdLmzbb6YKK7std/exec';
+  var IS_LIVE = !!API_ENDPOINT;
+  var KEY_CONSULTS = 'sm_consults';
+  var KEY_GRADES = 'sm_grades';
+  var PHONE = '010-9287-7810';
+  var ADDRESS = '양주시 옥정동로 185, 옥정레이크스카이 203호';
+  var STATUS = {
+    'new': { label: '신규', cls: 's-new' },
+    'contacted': { label: '연락 완료', cls: 's-contacted' },
+    'booked': { label: '상담 예약', cls: 's-booked' }
+  };
+
+  /* ===== 시연용 예시 성적 (저장소에 쓰지 않는 고정 데이터) ===== */
+  var DEMO_GRADES = [
+    { id:'demo-minsu-1', name:'김민수', pin:'1234', grade:'중2', exam:'9월 단원평가', score:68, comment:'', order:1, demo:true },
+    { id:'demo-minsu-2', name:'김민수', pin:'1234', grade:'중2', exam:'10월 단원평가', score:75, comment:'', order:2, demo:true },
+    { id:'demo-minsu-3', name:'김민수', pin:'1234', grade:'중2', exam:'11월 단원평가', score:82, comment:'오답 노트를 스스로 정리하는 습관이 잡혔어요. 일차함수 그래프 단원에서 이해도가 크게 올랐습니다.', order:3, demo:true },
+    { id:'demo-minsu-4', name:'김민수', pin:'1234', grade:'중2', exam:'12월 단원평가', score:88, comment:'9월까지 잦았던 계산 실수가 거의 사라졌어요. 문제를 끝까지 읽고 조건을 표시하는 습관이 자리 잡았습니다. 겨울방학에는 연립방정식 활용 문제로 넓혀 가면 좋겠습니다.', order:4, demo:true },
+    { id:'demo-seoyeon-1', name:'이서연', pin:'5678', grade:'초5', exam:'9월 단원평가', score:85, comment:'', order:5, demo:true },
+    { id:'demo-seoyeon-2', name:'이서연', pin:'5678', grade:'초5', exam:'10월 단원평가', score:80, comment:'', order:6, demo:true },
+    { id:'demo-seoyeon-3', name:'이서연', pin:'5678', grade:'초5', exam:'11월 단원평가', score:92, comment:'도형 단원에서 한 번 흔들렸지만 바로 회복했어요. 풀이 과정을 차근차근 쓰는 힘이 좋아졌습니다.', order:7, demo:true },
+    { id:'demo-seoyeon-4', name:'이서연', pin:'5678', grade:'초5', exam:'12월 단원평가', score:95, comment:'암산이 빠르고 응용 문제를 즐기는 편이에요. 최근 서술형 문항에서 논리적으로 설명하는 힘이 한 단계 올랐습니다. 내년에는 심화 문제로 확장해도 좋겠습니다.', order:8, demo:true }
+  ];
+
+  var RAYS_D = 'M23 74L9 74 M25.3 59.5L12 55.1 M32 46.4L20.6 38.1 M42.4 36L34.1 24.6 M55.5 29.3L51.1 16 M70 27L70 13 M84.5 29.3L88.9 16 M97.6 36L105.9 24.6 M108 46.4L119.4 38.1 M114.7 59.5L128 55.1 M117 74L131 74';
+
+  /* ===== 저장소 (로드 시에는 읽기만 하고 덮어쓰지 않음) ===== */
+  function loadList(key){
+    try {
+      var raw = localStorage.getItem(key);
+      if(!raw) return [];
+      var v = JSON.parse(raw);
+      return Array.isArray(v) ? v : [];
+    } catch(e){ return []; }
+  }
+  function saveList(key, arr){
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch(e){}
+  }
+  var consults = IS_LIVE ? [] : loadList(KEY_CONSULTS);
+  var grades = IS_LIVE ? [] : loadList(KEY_GRADES);
+
+  /* ===== 상태 ===== */
+  var activeTab = 'consult';
+  var formState = { grade:'', areas:{}, time:'' };
+  var pendingDel = null;
+  var pendingGDel = null;
+  var lastConsult = null;
+  var lastLookup = null;
+
+  /* ===== 실제 운영 모드 상태 ===== */
+  var adminKey = '';            // 원장님 번호 — 로그인 후 메모리에만 보관(저장소에 쓰지 않음)
+  var liveGrades = [];         // 이번에 새로 등록한 성적(운영 모드 화면 표시용)
+  var submitting = false;
+  var lookupBusy = false;
+  var adminLoginBusy = false;
+  var gradeSaving = false;
+  var consultsLoading = false;
+
+  /* ===== DOM ===== */
+  var $ = function(id){ return document.getElementById(id); };
+  var consultForm = $('consultForm');
+  var formSec = $('consultFormSec');
+  var doneSec = $('doneSec');
+  var elName = $('c-name');
+  var elSchool = $('c-school');
+  var elPhone = $('c-phone');
+  var elMemo = $('c-memo');
+  var elConsent = $('c-consent');
+  var consentBox = $('consentBox');
+  var gName = $('g-name');
+  var gPin = $('g-pin');
+  var gErr = $('g-err');
+  var gResult = $('gradeResult');
+  var gradeForm = $('gradeForm');
+  var aName = $('a-name');
+  var aPin = $('a-pin');
+  var aExam = $('a-exam');
+  var aScore = $('a-score');
+  var aComment = $('a-comment');
+  var aErr = $('a-err');
+  var consultList = $('consultList');
+  var gradeRecList = $('gradeRecList');
+  var tabbar = $('tabbar');
+  var toastEl = $('toast');
+  var liveEl = $('live');
+  var adminKeyInput = $('admin-key');
+  var adminErr = $('admin-err');
+  var adminLoginBox = $('adminLogin');
+  var adminBody = $('adminBody');
+  var adminSession = $('adminSession');
+  var adminLoginBtn = $('adminLoginBtn');
+  var adminLogoutBtn = $('adminLogout');
+  var gradeLookupBtn = $('gradeLookupBtn');
+
+  /* ===== 유틸 ===== */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];
+    });
+  }
+  function normName(s){ return String(s || '').replace(/\s+/g, '').trim(); }
+  function digitsOf(s){ return String(s || '').replace(/\D/g, ''); }
+  function fmtNum(v){
+    var r = Math.round(v * 10) / 10;
+    return (Math.abs(r - Math.round(r)) < 0.05) ? String(Math.round(r)) : r.toFixed(1);
+  }
+  function fmtPhone(v){
+    var d = digitsOf(v).slice(0, 11);
+    if(d.length <= 3) return d;
+    if(d.length <= 7) return d.slice(0,3) + '-' + d.slice(3);
+    return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  }
+  function fmtTime(iso){
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso || '');
+    var h = d.getHours();
+    var ap = h < 12 ? '오전 ' : '오후 ';
+    var h12 = h % 12; if(h12 === 0) h12 = 12;
+    var mm = String(d.getMinutes()).padStart(2, '0');
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + ap + h12 + ':' + mm;
+  }
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+    liveEl.textContent = msg;
+  }
+  function live(msg){ liveEl.textContent = msg; }
+  function setErr(id, msg){
+    var el = $(id); if(!el) return;
+    if(msg){ el.textContent = msg; el.hidden = false; } else { el.hidden = true; el.textContent = ''; }
+  }
+  function scrollToEl(el){
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 66;
+    window.scrollTo(0, Math.max(0, top));
+  }
+  function copyText(text, okMsg){
+    var done = false;
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ fallbackCopy(text, okMsg); });
+        return;
+      }
+    } catch(e){}
+    fallbackCopy(text, okMsg);
+  }
+  function fallbackCopy(text, okMsg){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch(e){ ok = false; }
+    if(ok) toast(okMsg);
+    else toast('복사가 되지 않았어요. 내용을 길게 눌러 직접 복사해 주세요.');
+  }
+  function miniSun(cls){
+    return '<svg class="' + cls + '" viewBox="0 0 140 84" aria-hidden="true"><path d="' + RAYS_D + '" fill="none" stroke="#FFB000" stroke-width="8" stroke-linecap="round"/><path d="M32 74A38 38 0 0 1 108 74Z" fill="#FFD21E"/></svg>';
+  }
+
+  /* ===== 서버 연동 (Google Apps Script 웹앱) ===== */
+  function buildUrl(params){
+    var qs = [];
+    for(var k in params){
+      if(Object.prototype.hasOwnProperty.call(params, k) && params[k] != null){
+        qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+      }
+    }
+    var sep = API_ENDPOINT.indexOf('?') === -1 ? '?' : '&';
+    return API_ENDPOINT + (qs.length ? sep + qs.join('&') : '');
+  }
+  function apiFetch(url, opts){
+    return fetch(url, opts).then(function(res){
+      return res.text();
+    }).then(function(txt){
+      try { return JSON.parse(txt); }
+      catch(e){ return { ok:false, error:'BAD_RESPONSE' }; }
+    }).catch(function(){
+      return { ok:false, error:'NETWORK' };
+    });
+  }
+  function apiGet(params){
+    return apiFetch(buildUrl(params), { method:'GET', redirect:'follow' });
+  }
+  function apiPost(payload){
+    return apiFetch(API_ENDPOINT, {
+      method:'POST',
+      redirect:'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+  }
+  function apiErrMsg(res){
+    var code = res && res.error;
+    if(code === 'NOT_FOUND') return '일치하는 학생 정보를 찾지 못했어요. 이름과 번호 뒤 4자리를 다시 확인해 주세요.';
+    if(code === 'INVALID_INPUT') return '입력한 내용을 다시 확인해 주세요.';
+    if(code === 'INVALID_STATUS') return '상태 값을 다시 선택해 주세요.';
+    if(code === 'TOO_MANY_ATTEMPTS') return '확인 횟수를 초과했어요. 잠시(약 10분) 뒤에 다시 시도해 주세요.';
+    if(code === 'ADMIN_NOT_CONFIGURED') return '원장님 번호 설정이 아직 안 됐어요. 설치 안내대로 ADMIN_KEY를 먼저 바꿔 주세요.';
+    if(code === 'BAD_ADMIN_KEY') return '원장님 번호가 맞지 않아요. 다시 확인해 주세요.';
+    if(code === 'ROW_CHANGED' || code === 'ROW_NOT_FOUND') return '상담 내역이 바뀌었어요. 새로 불러온 뒤 다시 시도해 주세요.';
+    if(code === 'BUSY') return '지금 요청이 몰리고 있어요. 잠시 후 다시 시도해 주세요.';
+    if(code === 'NETWORK') return '연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+    return '잠시 문제가 생겼어요. 조금 뒤에 다시 시도해 주세요.';
+  }
+  function mapServerRecords(res, fallbackName){
+    var arr = (res && res.records) || [];
+    var sname = (res && res.student && res.student.name) ? res.student.name : fallbackName;
+    var out = [];
+    for(var i = 0; i < arr.length; i++){
+      var r = arr[i] || {};
+      var sc = Number(r.score);
+      if(isNaN(sc)) continue;
+      out.push({
+        id: 'srv-' + (r.row || i) + '-' + i,
+        name: sname,
+        pin: '',
+        grade: '',
+        exam: String(r.exam || '평가'),
+        score: sc,
+        comment: String(r.comment || ''),
+        date: String(r.date || ''),
+        order: i + 1,
+        demo: false
+      });
+    }
+    return out;
+  }
+  function normalizeConsult(c){
+    c = c || {};
+    var areas = c.areas;
+    if(!(areas && typeof areas.length === 'number' && typeof areas !== 'string')){
+      areas = areas ? String(areas).split(',').map(function(s){ return s.trim(); }).filter(function(s){ return !!s; }) : [];
+    }
+    return {
+      id: c.id || ('r' + c.row),
+      row: c.row,
+      createdAt: c.createdAt || c.createdAtText || '',
+      createdAtText: c.createdAtText || '',
+      name: c.name || '',
+      grade: c.grade || '',
+      school: c.school || '',
+      phone: c.phone || '',
+      areas: areas,
+      time: c.time || '',
+      memo: c.memo || '',
+      status: STATUS[c.status] ? c.status : 'new'
+    };
+  }
+
+  /* ===== 실제 운영 모드 화면 전환 ===== */
+  function applyMode(){
+    if(!IS_LIVE) return;
+    document.body.classList.add('is-live');
+    // 1) 상담 신청
+    $('consultFormNote').textContent = '입력하신 내용은 원장님 구글 시트로 안전하게 전송됩니다.';
+    $('footNote').textContent = '상담 신청과 성적 조회는 24시간 열려 있어요.';
+    // 2) 성적 조회
+    var gb = $('gradeBadge');
+    gb.textContent = '운영 중 · 학부모 안전 조회';
+    gb.classList.remove('badge-soon');
+    gb.classList.add('badge-live');
+    $('demoPick').hidden = true;
+    $('gradeFootNote').textContent = '학생 이름과 학부모 번호 뒤 4자리가 모두 맞을 때만 원장님이 등록한 성적이 조회됩니다. 다른 학생의 정보는 보이지 않아요.';
+    // 3) 원장님 관리
+    $('adminBadge').textContent = '원장님 전용';
+    $('adminSub').textContent = '원장님 번호로 로그인하면 상담 신청 내역 확인과 성적 등록을 할 수 있어요.';
+    adminLoginBox.hidden = false;
+    adminBody.hidden = true;
+    adminSession.hidden = true;
+    $('adminListNote').hidden = false;
+    $('adminGradeNote').hidden = false;
+    $('gradeListTitle').textContent = '이번에 등록한 성적 기록';
+    $('gradeSaveNote').textContent = '저장하면 구글 시트 ‘학생성적’ 탭에 추가되고, ‘성적 조회’ 탭에 바로 반영돼요.';
+    $('tabDot').hidden = true;
+  }
+
+  /* ===== 탭 ===== */
+  function setTab(name){
+    activeTab = name;
+    var btns = document.querySelectorAll('.tabbtn');
+    Array.prototype.forEach.call(btns, function(b){
+      var on = b.dataset.tab === name;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var panels = document.querySelectorAll('.panel');
+    Array.prototype.forEach.call(panels, function(p){
+      p.hidden = (p.id !== 'tab-' + name);
+    });
+    if(name === 'admin'){
+      if(IS_LIVE){
+        if(adminKey){
+          adminLoginBox.hidden = true;
+          adminBody.hidden = false;
+          adminSession.hidden = false;
+          renderGradeRecs();
+          loadConsultsLive();
+        } else {
+          adminLoginBox.hidden = false;
+          adminBody.hidden = true;
+          adminSession.hidden = true;
+        }
+      } else {
+        renderConsults(); renderGradeRecs();
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+  tabbar.addEventListener('click', function(e){
+    var b = e.target.closest('.tabbtn');
+    if(b) setTab(b.dataset.tab);
+  });
+  tabbar.addEventListener('keydown', function(e){
+    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var order = ['consult', 'grade', 'admin'];
+    var i = order.indexOf(activeTab);
+    var ni = (i + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length;
+    e.preventDefault();
+    setTab(order[ni]);
+    var nb = document.querySelector('.tabbtn[data-tab="' + order[ni] + '"]');
+    if(nb) nb.focus();
+  });
+  function updateTabDot(){
+    var dot = $('tabDot');
+    if(IS_LIVE && !adminKey){ dot.hidden = true; dot.textContent = ''; return; }
+    var n = consults.filter(function(c){ return c.status === 'new'; }).length;
+    if(n > 0){ dot.hidden = false; dot.textContent = n > 9 ? '9+' : String(n); }
+    else { dot.hidden = true; dot.textContent = ''; }
+  }
+
+  /* ===== 상담 신청 폼 ===== */
+  consultForm.addEventListener('click', function(e){
+    var chip = e.target.closest('.chip[data-group]');
+    if(!chip) return;
+    var grp = chip.dataset.group;
+    var val = chip.dataset.v;
+    if(grp === 'grade'){
+      formState.grade = val;
+      var gc = document.querySelectorAll('#c-grade .chip');
+      Array.prototype.forEach.call(gc, function(b){
+        b.setAttribute('aria-pressed', b === chip ? 'true' : 'false');
+      });
+      setErr('c-grade-err', '');
+    } else if(grp === 'areas'){
+      if(formState.areas[val]) delete formState.areas[val];
+      else formState.areas[val] = true;
+      chip.setAttribute('aria-pressed', formState.areas[val] ? 'true' : 'false');
+    } else if(grp === 'time'){
+      formState.time = (formState.time === val) ? '' : val;
+      var tc = document.querySelectorAll('#c-time .chip');
+      Array.prototype.forEach.call(tc, function(b){
+        b.setAttribute('aria-pressed', b.dataset.v === formState.time ? 'true' : 'false');
+      });
+    }
+  });
+  elName.addEventListener('input', function(){
+    if(elName.value.trim()){ setErr('c-name-err', ''); elName.removeAttribute('aria-invalid'); }
+  });
+  elPhone.addEventListener('input', function(){
+    elPhone.value = fmtPhone(elPhone.value);
+    var d = digitsOf(elPhone.value);
+    if(d.length >= 9 && /^0\d{8,10}$/.test(d)){ setErr('c-phone-err', ''); elPhone.removeAttribute('aria-invalid'); }
+  });
+  elPhone.addEventListener('blur', function(){
+    var d = digitsOf(elPhone.value);
+    if(d.length === 10) elPhone.value = d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+  });
+  elConsent.addEventListener('change', function(){
+    if(elConsent.checked){
+      setErr('c-consent-err', '');
+      consentBox.classList.remove('invalid');
+    }
+  });
+
+  function collectConsult(){
+    setErr('c-name-err', '');
+    setErr('c-phone-err', '');
+    setErr('c-grade-err', '');
+    setErr('c-consent-err', '');
+    consentBox.classList.remove('invalid');
+    elName.removeAttribute('aria-invalid');
+    elPhone.removeAttribute('aria-invalid');
+
+    var name = elName.value.trim();
+    var school = elSchool.value.trim();
+    var memo = elMemo.value.trim();
+    var digits = digitsOf(elPhone.value);
+    var first = null;
+
+    if(!name){
+      setErr('c-name-err', '학생 이름을 입력해 주세요.');
+      elName.setAttribute('aria-invalid', 'true');
+      first = first || elName;
+    }
+    if(!formState.grade){
+      setErr('c-grade-err', '학년을 선택해 주세요.');
+      first = first || document.querySelector('#c-grade .chip');
+    }
+    if(!digits){
+      setErr('c-phone-err', '학부모 연락처를 입력해 주세요.');
+      elPhone.setAttribute('aria-invalid', 'true');
+      first = first || elPhone;
+    } else if(!/^0\d{8,10}$/.test(digits)){
+      setErr('c-phone-err', '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)');
+      elPhone.setAttribute('aria-invalid', 'true');
+      first = first || elPhone;
+    }
+    if(!elConsent.checked){
+      setErr('c-consent-err', '개인정보 수집·이용에 동의해 주세요.');
+      consentBox.classList.add('invalid');
+      first = first || elConsent;
+    }
+    if(first){
+      live('입력하지 않았거나 확인이 필요한 항목이 있어요.');
+      try { first.focus(); } catch(e){}
+      return null;
+    }
+
+    var phone;
+    if(digits.length === 10) phone = digits.slice(0,3) + '-' + digits.slice(3,6) + '-' + digits.slice(6);
+    else phone = digits.slice(0,3) + '-' + digits.slice(3,7) + '-' + digits.slice(7);
+
+    var areas = [];
+    Object.keys(formState.areas).forEach(function(k){ if(formState.areas[k]) areas.push(k); });
+
+    return {
+      id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name,
+      grade: formState.grade,
+      school: school,
+      phone: phone,
+      areas: areas,
+      time: formState.time,
+      memo: memo,
+      consent: true,
+      status: 'new',
+      createdAt: new Date().toISOString()
+    };
+  }
+
+  function consultText(c){
+    var L = ['[썬수학 상담 신청]'];
+    L.push('학생: ' + c.name + ' (' + c.grade + ')');
+    if(c.school) L.push('학교: ' + c.school);
+    L.push('학부모 연락처: ' + c.phone);
+    if(c.areas && c.areas.length) L.push('관심 영역: ' + c.areas.join(', '));
+    if(c.time) L.push('희망 상담: ' + c.time);
+    if(c.memo) L.push('메모: ' + c.memo.replace(/\n/g, ' '));
+    return L.join('\n');
+  }
+
+  consultForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(submitting) return;
+    var c = collectConsult();
+    if(!c) return;
+
+    if(!IS_LIVE){
+      consults.push(c);
+      saveList(KEY_CONSULTS, consults);
+      showDone(c);
+      return;
+    }
+
+    // 실제 운영 모드: 구글 시트(상담신청)로 전송
+    submitting = true;
+    var sendBtn = $('consultSubmitBtn');
+    if(sendBtn){ sendBtn.disabled = true; sendBtn.setAttribute('aria-busy', 'true'); }
+    showDone(c, { pending:true });
+
+    apiPost({
+      action: 'consult',
+      name: c.name,
+      grade: c.grade,
+      school: c.school,
+      phone: c.phone,
+      areas: c.areas,
+      time: c.time,
+      memo: c.memo,
+      consent: true,
+      createdAt: c.createdAt
+    }).then(function(res){
+      submitting = false;
+      if(sendBtn){ sendBtn.disabled = false; sendBtn.removeAttribute('aria-busy'); }
+      if(!lastConsult || lastConsult.id !== c.id) return;
+      var n = $('doneNote');
+      var title = $('doneTitle');
+      if(res && res.ok){
+        c.saved = true;
+        if(title) title.textContent = '상담 신청이 접수되었어요!';
+        if(n) n.textContent = '원장님께 자동으로 접수되었어요. 접수 내용은 원장님 구글 시트에 저장됩니다. 문자로 한 번 더 보내고 싶다면 아래 버튼을 이용해 주세요.';
+        toast('상담 신청이 접수되었어요.');
+        live('상담 신청이 접수되었어요.');
+      } else {
+        c.saved = false;
+        if(title) title.textContent = '상담 신청을 문자로 보내 주세요';
+        if(n) n.textContent = '자동 접수에 실패했어요(' + apiErrMsg(res) + '). 아래 ‘원장님께 문자(SMS)로 바로 보내기’를 눌러 신청 내용을 보내 주세요.';
+        toast('자동 접수에 실패했어요. 문자로 보내 주세요.');
+        live('자동 접수에 실패했어요. 문자로 보내 주세요.');
+      }
+    });
+  });
+
+  function showDone(c, opts){
+    opts = opts || {};
+    lastConsult = c;
+    var rows = [];
+    rows.push(['학생', esc(c.name) + ' · ' + esc(c.grade)]);
+    if(c.school) rows.push(['학교', esc(c.school)]);
+    rows.push(['학부모 연락처', esc(c.phone)]);
+    if(c.areas && c.areas.length) rows.push(['관심 영역', esc(c.areas.join(', '))]);
+    if(c.time) rows.push(['희망 상담', esc(c.time)]);
+    if(c.memo) rows.push(['메모', esc(c.memo)]);
+    $('doneSummary').innerHTML = rows.map(function(r){
+      return '<div class="sum-row"><div class="sum-k">' + r[0] + '</div><div class="sum-v">' + r[1] + '</div></div>';
+    }).join('');
+    var smsLink = $('smsSend');
+    smsLink.setAttribute('href', 'sms:' + PHONE + '?body=' + encodeURIComponent(consultText(c)));
+    var n = $('doneNote');
+    var title = $('doneTitle');
+    if(opts.pending){
+      if(title) title.textContent = '상담 신청을 보내고 있어요…';
+      if(n) n.textContent = '원장님께 전송하고 있어요… 잠시만 기다려 주세요.';
+    } else if(opts.keep) {
+      // 응답으로 문구를 따로 다루는 경우
+    } else if(IS_LIVE){
+      if(title) title.textContent = '상담 신청이 접수되었어요!';
+      if(n) n.textContent = '원장님께 전송하고 있어요… 잠시만 기다려 주세요.';
+    } else {
+      if(n) n.textContent = '문자 앱이 열리면 내용을 확인한 뒤 전송해 주세요. 미리보기 시안에서는 이 기기에만 저장돼요.';
+    }
+    formSec.hidden = true;
+    doneSec.hidden = false;
+    updateTabDot();
+    scrollToEl(doneSec);
+    var dt = $('doneTitle');
+    if(dt){ try { dt.focus({ preventScroll: true }); } catch(e){} }
+  }
+
+  function resetConsultForm(){
+    consultForm.reset();
+    formState = { grade:'', areas:{}, time:'' };
+    var chips = consultForm.querySelectorAll('.chip');
+    Array.prototype.forEach.call(chips, function(b){ b.setAttribute('aria-pressed', 'false'); });
+    elName.removeAttribute('aria-invalid');
+    elPhone.removeAttribute('aria-invalid');
+    setErr('c-name-err', '');
+    setErr('c-grade-err', '');
+    setErr('c-phone-err', '');
+    setErr('c-consent-err', '');
+    consentBox.classList.remove('invalid');
+  }
+
+  $('newConsultBtn').addEventListener('click', function(){
+    resetConsultForm();
+    doneSec.hidden = true;
+    formSec.hidden = false;
+    scrollToEl(formSec);
+    try { elName.focus({ preventScroll: true }); } catch(e){}
+  });
+  $('copyConsultBtn').addEventListener('click', function(){
+    if(lastConsult) copyText(consultText(lastConsult), '신청 내용을 복사했어요.');
+  });
+  $('copyAddrBtn').addEventListener('click', function(){
+    copyText(ADDRESS, '주소를 복사했어요.');
+  });
+
+  /* ===== 원장님 관리 : 상담 신청 내역 ===== */
+  function consultCardHtml(c){
+    var st = STATUS[c.status] || STATUS['new'];
+    var digits = digitsOf(c.phone);
+    var html = '';
+    html += '<article class="card ccard" data-id="' + esc(c.id) + '">';
+    html += '<div class="ccard-top">';
+    html += '<div class="ccard-name"><span>' + esc(c.name) + '</span><span class="grade-pill">' + esc(c.grade) + '</span></div>';
+    html += '<span class="status-badge ' + st.cls + '">' + st.label + '</span>';
+    html += '</div>';
+    html += '<a class="tel-link" href="tel:' + digits + '">';
+    html += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+    html += '<span>' + esc(c.phone) + '</span></a>';
+    if(c.school) html += '<div class="meta-row"><span class="meta-k">학교</span><span class="meta-v">' + esc(c.school) + '</span></div>';
+    if(c.areas && c.areas.length){
+      html += '<div class="meta-row"><span class="meta-k">관심 영역</span><span class="meta-v">' + c.areas.map(function(a){ return '<span class="mini-chip">' + esc(a) + '</span>'; }).join('') + '</span></div>';
+    }
+    if(c.time) html += '<div class="meta-row"><span class="meta-k">희망 시간</span><span class="meta-v">' + esc(c.time) + '</span></div>';
+    if(c.memo) html += '<p class="ccard-memo">' + esc(c.memo) + '</p>';
+    html += '<div class="ccard-foot">';
+    html += '<div class="ccard-time">' + fmtTime(c.createdAt) + ' 접수</div>';
+    html += '<div class="ccard-actions">';
+    html += '<div class="sel-wrap"><select class="status-sel" data-act="status" aria-label="' + esc(c.name) + ' 상담 상태">';
+    ['new', 'contacted', 'booked'].forEach(function(k){
+      html += '<option value="' + k + '"' + (k === c.status ? ' selected' : '') + '>' + STATUS[k].label + '</option>';
+    });
+    html += '</select></div>';
+    if(!IS_LIVE && pendingDel !== c.id){
+      html += '<button type="button" class="mini-btn mini-ghost" data-act="del-ask">삭제</button>';
+    }
+    html += '</div>';
+    if(!IS_LIVE && pendingDel === c.id){
+      html += '<div class="del-row"><span>이 신청을 삭제할까요?</span><button type="button" class="mini-btn mini-danger" data-act="del-yes">삭제</button><button type="button" class="mini-btn" data-act="del-no">취소</button></div>';
+    }
+    html += '</div></article>';
+    return html;
+  }
+  function renderConsults(){
+    var box = consultList;
+    $('consultCount').textContent = consults.length + '건';
+    if(!consults.length){
+      box.innerHTML = '<div class="card empty-card"><p class="empty-title">아직 접수된 상담 신청이 없어요.</p><p class="empty-sub">‘상담 신청’ 탭에서 폼을 보내면 여기에 차례로 쌓입니다.</p></div>';
+      return;
+    }
+    var list = consults.slice().sort(function(a, b){
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+    box.innerHTML = list.map(consultCardHtml).join('');
+  }
+  consultList.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    var act = btn.dataset.act;
+    if(IS_LIVE){
+      if(act === 'reload-consults') loadConsultsLive();
+      return;
+    }
+    var art = btn.closest('[data-id]');
+    var id = art && art.dataset.id;
+    if(act === 'del-ask'){ pendingDel = id; renderConsults(); }
+    else if(act === 'del-no'){ pendingDel = null; renderConsults(); }
+    else if(act === 'del-yes'){
+      consults = consults.filter(function(c){ return c.id !== id; });
+      saveList(KEY_CONSULTS, consults);
+      pendingDel = null;
+      renderConsults();
+      updateTabDot();
+      toast('상담 신청을 삭제했어요.');
+    }
+  });
+  consultList.addEventListener('change', function(e){
+    var sel = e.target.closest('select[data-act="status"]');
+    if(!sel) return;
+    var art = sel.closest('[data-id]');
+    var id = art && art.dataset.id;
+    var c = null;
+    for(var i = 0; i < consults.length; i++){ if(consults[i].id === id){ c = consults[i]; break; } }
+    if(!c) return;
+    var newStatus = STATUS[sel.value] ? sel.value : 'new';
+
+    if(!IS_LIVE){
+      c.status = newStatus;
+      saveList(KEY_CONSULTS, consults);
+      renderConsults();
+      updateTabDot();
+      toast('‘' + STATUS[c.status].label + '’ 상태로 바꿨어요.');
+      return;
+    }
+
+    // 실제 운영 모드: 구글 시트의 상태 셀 업데이트
+    if(c.status === newStatus) return;
+    if(sel.dataset.busy === '1') return;
+    sel.dataset.busy = '1';
+    sel.disabled = true;
+    apiPost({
+      action: 'update_consult_status',
+      adminKey: adminKey,
+      row: c.row,
+      name: c.name,
+      createdAtText: c.createdAtText,
+      status: newStatus
+    }).then(function(res){
+      if(!res || !res.ok){
+        var em = apiErrMsg(res);
+        toast(em); live(em);
+        if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+        if(res && (res.error === 'ROW_CHANGED' || res.error === 'ROW_NOT_FOUND')){ loadConsultsLive(); return; }
+        sel.disabled = false;
+        delete sel.dataset.busy;
+        sel.value = c.status;
+        return;
+      }
+      c.status = newStatus;
+      if(res.createdAtText) c.createdAtText = res.createdAtText;
+      renderConsults();
+      updateTabDot();
+      toast('‘' + STATUS[c.status].label + '’ 상태로 바꿨어요.');
+    });
+  });
+
+  /* ===== 성적 데이터 ===== */
+  function allGradeRecords(){
+    var demo = DEMO_GRADES.map(function(r){ return Object.assign({}, r); });
+    var stored = grades.map(function(r, i){
+      return Object.assign({}, r, { order: 100 + i, demo: false });
+    });
+    return demo.concat(stored);
+  }
+  function shortLabel(exam){
+    var s = String(exam || '').trim();
+    var m = s.match(/(\d{1,2})\s*월/);
+    if(m) return m[1] + '월';
+    return s.length > 5 ? s.slice(0, 5) : s;
+  }
+  function barPath(x, y, w, h, r){
+    if(h < r) r = h;
+    var x1 = x.toFixed(1), y1 = y.toFixed(1), x2 = (x + w).toFixed(1), yb = (y + h).toFixed(1);
+    var yr = (y + r).toFixed(1), xr = (x + r).toFixed(1), x2r = (x + w - r).toFixed(1);
+    return 'M' + x1 + ' ' + yb +
+      ' L' + x1 + ' ' + yr +
+      ' Q' + x1 + ' ' + y1 + ' ' + xr + ' ' + y1 +
+      ' L' + x2r + ' ' + y1 +
+      ' Q' + x2 + ' ' + y1 + ' ' + x2 + ' ' + yr +
+      ' L' + x2 + ' ' + yb + ' Z';
+  }
+  function chartSvg(recent, aria){
+    var W = 320, H = 196, left = 32, right = 310, top = 28, base = 160;
+    var plotW = right - left;
+    var n = recent.length;
+    var slot = plotW / n;
+    var bw = Math.min(38, slot * 0.52);
+    function yOf(s){ return base - (Math.max(0, Math.min(100, s)) / 100) * (base - top); }
+    var out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    out += '<defs><linearGradient id="smBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD21E"/><stop offset="1" stop-color="#FFA800"/></linearGradient></defs>';
+    [0, 50, 100].forEach(function(v){
+      var yy = yOf(v);
+      out += '<line x1="' + left + '" y1="' + yy.toFixed(1) + '" x2="' + right + '" y2="' + yy.toFixed(1) + '" stroke="' + (v === 0 ? '#E3C3A9' : '#F3DFCC') + '" stroke-width="1.5"' + (v === 0 ? '' : ' stroke-dasharray="3 5"') + '/>';
+      out += '<text x="' + (left - 7) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#8A7668">' + v + '</text>';
+    });
+    recent.forEach(function(r, i){
+      var cx = left + slot * i + slot / 2;
+      var yy = yOf(r.score);
+      var bh = Math.max(base - yy, 2);
+      out += '<path d="' + barPath(cx - bw / 2, yy, bw, bh, Math.min(8, bw / 2)) + '" fill="url(#smBar)"/>';
+      out += '<text x="' + cx.toFixed(1) + '" y="' + (yy - 9).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E1712" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">' + r.score + '</text>';
+      out += '<text x="' + cx.toFixed(1) + '" y="' + (base + 21) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6E5A4E">' + esc(shortLabel(r.exam)) + '</text>';
+    });
+    var pts = recent.map(function(r, i){
+      return (left + slot * i + slot / 2).toFixed(1) + ',' + yOf(r.score).toFixed(1);
+    }).join(' ');
+    out += '<polyline points="' + pts + '" fill="none" stroke="#D93D00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    recent.forEach(function(r, i){
+      var cx = left + slot * i + slot / 2;
+      var yy = yOf(r.score);
+      out += '<circle cx="' + cx.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="4.5" fill="#FFFFFF" stroke="#D93D00" stroke-width="2.5"/>';
+    });
+    out += '</svg>';
+    return out;
+  }
+  function resultHtml(recs){
+    var recent = recs.slice(-6);
+    var scores = recs.map(function(r){ return r.score; });
+    var sum = scores.reduce(function(a, b){ return a + b; }, 0);
+    var avg = Math.round((sum / scores.length) * 10) / 10;
+    var latest = recs[recs.length - 1];
+    var best = Math.max.apply(null, scores);
+    var grade = recs[0].grade || '';
+    var commentRec = null;
+    for(var i = recs.length - 1; i >= 0; i--){
+      if(recs[i].comment && String(recs[i].comment).trim()){ commentRec = recs[i]; break; }
+    }
+    var aria = recs[0].name + ' 학생 월별 단원평가 점수: ' + recent.map(function(r){
+      return shortLabel(r.exam) + ' ' + r.score + '점';
+    }).join(', ');
+    var rows = recs.map(function(r){
+      return '<li><span>' + esc(r.exam) + '</span><b>' + r.score + '점</b></li>';
+    }).join('');
+    var html = '<div class="card result-card">';
+    html += '<div class="stu-head">' + miniSun('stu-sun');
+    html += '<div style="min-width:0"><div class="stu-name">' + esc(recs[0].name) + ' 학생</div>';
+    html += '<div class="stu-meta">' + (grade ? esc(grade) + ' · ' : '') + '평가 기록 ' + recs.length + '회</div></div></div>';
+    html += '<div class="stat-row">';
+    html += '<div class="stat"><div class="stat-k">평균</div><div class="stat-v">' + fmtNum(avg) + '<small>점</small></div></div>';
+    html += '<div class="stat"><div class="stat-k">최근 점수</div><div class="stat-v">' + latest.score + '<small>점</small></div></div>';
+    html += '<div class="stat"><div class="stat-k">최고 점수</div><div class="stat-v">' + best + '<small>점</small></div></div>';
+    html += '</div>';
+    html += '<div class="chart-block"><div class="chart-head"><h3>월별 단원평가 점수 추이</h3><span class="chart-unit">단위: 점</span></div>';
+    html += chartSvg(recent, aria) + '</div>';
+    if(commentRec){
+      html += '<div class="comment-card"><div class="comment-head">' + miniSun('cm-sun') + '<span>원장님 코멘트</span></div>';
+      html += '<p class="comment-text">' + esc(commentRec.comment) + '</p>';
+      html += '<div class="comment-sign">썬수학 김미선 원장</div></div>';
+    }
+    html += '<details class="rec-more"><summary>평가 기록 자세히 보기</summary><ul class="rec-list">' + rows + '</ul></details>';
+    html += '</div>';
+    return html;
+  }
+
+  /* ===== 성적 조회 ===== */
+  function setLookupBusy(on){
+    if(!gradeLookupBtn) return;
+    gradeLookupBtn.disabled = !!on;
+    if(on){ gradeLookupBtn.setAttribute('aria-busy', 'true'); gradeLookupBtn.textContent = '조회 중…'; }
+    else { gradeLookupBtn.removeAttribute('aria-busy'); gradeLookupBtn.textContent = '성적 조회하기'; }
+  }
+  function doLookup(nameRaw, pinRaw, opts){
+    opts = opts || {};
+    var name = String(nameRaw || '').trim();
+    var pin = digitsOf(pinRaw);
+    gErr.hidden = true;
+    gName.removeAttribute('aria-invalid');
+    gPin.removeAttribute('aria-invalid');
+
+    function fail(msg, inp){
+      gErr.textContent = msg;
+      gErr.hidden = false;
+      if(inp) inp.setAttribute('aria-invalid', 'true');
+      live(msg);
+    }
+    if(!name){ fail('학생 이름을 입력해 주세요.', gName); try { gName.focus(); } catch(e){} return; }
+    if(pin.length !== 4){ fail('학부모 번호 뒤 4자리를 숫자 4자리로 입력해 주세요.', gPin); try { gPin.focus(); } catch(e){} return; }
+
+    if(IS_LIVE){
+      // 실제 운영 모드: 서버(Apps Script)에서 이름 + 뒤 4자리를 대조해 일치하는 성적만 받아옴
+      if(lookupBusy) return;
+      lookupBusy = true;
+      setLookupBusy(true);
+      apiGet({ action: 'grade', name: name, last4: pin }).then(function(res){
+        lookupBusy = false;
+        setLookupBusy(false);
+        if(!res || !res.ok){
+          gResult.hidden = true;
+          gResult.innerHTML = '';
+          lastLookup = null;
+          fail(apiErrMsg(res), (res && res.error === 'INVALID_INPUT') ? gName : gPin);
+          return;
+        }
+        var liveRecs = mapServerRecords(res, name);
+        if(!liveRecs.length){
+          gResult.hidden = true;
+          gResult.innerHTML = '';
+          lastLookup = null;
+          fail(apiErrMsg({ error: 'NOT_FOUND' }), gPin);
+          return;
+        }
+        lastLookup = { name: liveRecs[0].name, pin: pin };
+        gResult.innerHTML = resultHtml(liveRecs);
+        gResult.hidden = false;
+        if(opts.scroll !== false) scrollToEl(gResult);
+        live(liveRecs[0].name + ' 학생 성적을 불러왔어요.');
+      });
+      return;
+    }
+
+    var key = normName(name);
+    var recs = allGradeRecords().filter(function(r){
+      return normName(r.name) === key && String(r.pin) === pin;
+    }).sort(function(a, b){ return a.order - b.order; });
+
+    if(!recs.length){
+      gResult.hidden = true;
+      gResult.innerHTML = '';
+      lastLookup = null;
+      fail('일치하는 학생 정보를 찾지 못했어요. 이름과 번호 뒤 4자리를 다시 확인해 주세요.', gPin);
+      return;
+    }
+    lastLookup = { name: recs[0].name, pin: pin };
+    gResult.innerHTML = resultHtml(recs);
+    gResult.hidden = false;
+    if(opts.scroll !== false) scrollToEl(gResult);
+    live(recs[0].name + ' 학생 성적을 불러왔어요.');
+  }
+  $('gradeLookupBtn').addEventListener('click', function(){
+    doLookup(gName.value, gPin.value);
+  });
+  gPin.addEventListener('input', function(){
+    gPin.value = digitsOf(gPin.value).slice(0, 4);
+    gErr.hidden = true; gName.removeAttribute('aria-invalid'); gPin.removeAttribute('aria-invalid');
+  });
+  gName.addEventListener('input', function(){
+    gErr.hidden = true; gName.removeAttribute('aria-invalid'); gPin.removeAttribute('aria-invalid');
+  });
+  [gName, gPin].forEach(function(inp){
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); doLookup(gName.value, gPin.value); }
+    });
+  });
+  var demoBtns = document.querySelectorAll('[data-demo]');
+  Array.prototype.forEach.call(demoBtns, function(btn){
+    btn.addEventListener('click', function(){
+      var parts = String(btn.dataset.demo).split('|');
+      gName.value = parts[0];
+      gPin.value = parts[1];
+      doLookup(parts[0], parts[1]);
+    });
+  });
+
+  /* ===== 원장님 관리 : 성적 기록 등록 ===== */
+  aPin.addEventListener('input', function(){ aPin.value = digitsOf(aPin.value).slice(0, 4); });
+  [aName, aPin, aExam, aScore, aComment].forEach(function(x){
+    x.addEventListener('input', function(){
+      aErr.hidden = true;
+      [aName, aPin, aExam, aScore].forEach(function(y){ y.removeAttribute('aria-invalid'); });
+    });
+  });
+  gradeForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(gradeSaving) return;
+    aErr.hidden = true;
+    [aName, aPin, aExam, aScore].forEach(function(x){ x.removeAttribute('aria-invalid'); });
+    var name = aName.value.trim();
+    var pin = digitsOf(aPin.value);
+    var exam = aExam.value.trim();
+    var scoreRaw = aScore.value.trim();
+    var comment = aComment.value.trim();
+    var msg = '';
+    var bad = null;
+    if(!name){ msg = '학생 이름을 입력해 주세요.'; bad = aName; }
+    else if(pin.length !== 4){ msg = '번호 뒤 4자리를 숫자 4자리로 입력해 주세요.'; bad = aPin; }
+    else if(!exam){ msg = '시험명을 입력해 주세요. (예: 1월 단원평가)'; bad = aExam; }
+    else if(!/^\d{1,3}$/.test(scoreRaw) || Number(scoreRaw) < 0 || Number(scoreRaw) > 100){ msg = '점수는 0부터 100 사이의 숫자로 입력해 주세요.'; bad = aScore; }
+    if(msg){
+      aErr.textContent = msg;
+      aErr.hidden = false;
+      if(bad){ bad.setAttribute('aria-invalid', 'true'); try { bad.focus(); } catch(err){} }
+      live(msg);
+      return;
+    }
+    if(IS_LIVE){
+      // 실제 운영 모드: 구글 시트(학생성적)에 추가
+      gradeSaving = true;
+      var saveBtn = $('gradeSaveBtn');
+      var saveLabel = $('gradeSaveLabel');
+      if(saveBtn){ saveBtn.disabled = true; saveBtn.setAttribute('aria-busy', 'true'); }
+      if(saveLabel) saveLabel.textContent = '저장 중…';
+      apiPost({
+        action: 'add_grade',
+        adminKey: adminKey,
+        name: name,
+        last4: pin,
+        exam: exam,
+        score: Number(scoreRaw),
+        comment: comment
+      }).then(function(res){
+        gradeSaving = false;
+        if(saveBtn){ saveBtn.disabled = false; saveBtn.removeAttribute('aria-busy'); }
+        if(saveLabel) saveLabel.textContent = '성적 기록 저장';
+        if(!res || !res.ok){
+          var em = apiErrMsg(res);
+          aErr.textContent = em;
+          aErr.hidden = false;
+          live(em);
+          if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); }
+          return;
+        }
+        liveGrades.unshift({
+          id: 'live-' + (res.row || Date.now()),
+          row: res.row,
+          name: name,
+          pin: pin,
+          grade: '',
+          exam: exam,
+          score: Number(scoreRaw),
+          comment: comment,
+          createdAt: new Date().toISOString(),
+          demo: false
+        });
+        gradeForm.reset();
+        renderGradeRecs();
+        toast('성적 기록을 저장했어요. 구글 시트에 추가됐어요.');
+        live('성적 기록을 구글 시트에 저장했어요.');
+        if(lastLookup && normName(lastLookup.name) === normName(name) && lastLookup.pin === pin){
+          doLookup(lastLookup.name, lastLookup.pin, { scroll: false });
+        }
+      });
+      return;
+    }
+    var rec = {
+      id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      name: name,
+      pin: pin,
+      grade: '',
+      exam: exam,
+      score: Number(scoreRaw),
+      comment: comment,
+      createdAt: new Date().toISOString()
+    };
+    grades.push(rec);
+    saveList(KEY_GRADES, grades);
+    gradeForm.reset();
+    renderGradeRecs();
+    toast('성적 기록을 저장했어요. ‘성적 조회’ 탭에 바로 반영돼요.');
+    if(lastLookup && normName(lastLookup.name) === normName(rec.name) && lastLookup.pin === rec.pin){
+      doLookup(lastLookup.name, lastLookup.pin, { scroll: false });
+    }
+  });
+  function renderGradeRecs(){
+    if(IS_LIVE){
+      var list = liveGrades;
+      $('gradeCount').textContent = '이번에 ' + list.length + '건';
+      if(!list.length){
+        gradeRecList.innerHTML = '<div class="empty-card"><p class="empty-title">이번에 새로 등록한 성적 기록이 없어요.</p><p class="empty-sub">위에서 성적을 등록하거나 구글 시트의 ‘학생성적’ 탭에서 바로 입력할 수 있어요.</p></div>';
+        return;
+      }
+      gradeRecList.innerHTML = list.map(function(r){
+        var html = '<div class="rec" data-rid="' + esc(r.id) + '">';
+        html += '<div class="rec-main"><div class="rec-line1"><span class="rec-name">' + esc(r.name) + '</span><span class="rec-pin">' + esc(r.pin) + '</span><span class="tag-new">시트에 저장됨</span></div>';
+        html += '<div class="rec-line2">' + esc(r.exam) + '</div></div>';
+        html += '<div class="rec-right"><span class="rec-score">' + r.score + '점</span></div></div>';
+        return html;
+      }).join('');
+      return;
+    }
+    var all = allGradeRecords();
+    $('gradeCount').textContent = '총 ' + all.length + '건';
+    if(!all.length){
+      gradeRecList.innerHTML = '<div class="empty-card"><p class="empty-title">등록된 성적 기록이 없어요.</p></div>';
+      return;
+    }
+    gradeRecList.innerHTML = all.map(function(r){
+      var pending = pendingGDel === r.id;
+      var html = '<div class="rec" data-rid="' + esc(r.id) + '">';
+      html += '<div class="rec-main"><div class="rec-line1"><span class="rec-name">' + esc(r.name) + '</span><span class="rec-pin">' + esc(r.pin) + '</span>' + (r.demo ? '<span class="tag-demo">예시</span>' : '<span class="tag-new">직접 등록</span>') + '</div>';
+      html += '<div class="rec-line2">' + esc(r.exam) + '</div></div>';
+      html += '<div class="rec-right"><span class="rec-score">' + r.score + '점</span>';
+      if(!r.demo && !pending) html += '<button type="button" class="mini-btn mini-ghost" data-act="gdel-ask">삭제</button>';
+      html += '</div>';
+      if(pending){
+        html += '<div class="rec-delask"><span>이 기록을 삭제할까요?</span><button type="button" class="mini-btn mini-danger" data-act="gdel-yes">삭제</button><button type="button" class="mini-btn" data-act="gdel-no">취소</button></div>';
+      }
+      html += '</div>';
+      return html;
+    }).join('');
+  }
+  gradeRecList.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    var row = btn.closest('[data-rid]');
+    var id = row && row.dataset.rid;
+    var act = btn.dataset.act;
+    if(act === 'gdel-ask'){ pendingGDel = id; renderGradeRecs(); }
+    else if(act === 'gdel-no'){ pendingGDel = null; renderGradeRecs(); }
+    else if(act === 'gdel-yes'){
+      grades = grades.filter(function(r){ return r.id !== id; });
+      saveList(KEY_GRADES, grades);
+      pendingGDel = null;
+      renderGradeRecs();
+      toast('성적 기록을 삭제했어요.');
+      if(lastLookup){
+        var still = allGradeRecords().some(function(r){
+          return normName(r.name) === normName(lastLookup.name) && String(r.pin) === lastLookup.pin;
+        });
+        if(still) doLookup(lastLookup.name, lastLookup.pin, { scroll: false });
+        else { gResult.hidden = true; gResult.innerHTML = ''; lastLookup = null; }
+      }
+    }
+  });
+
+  /* ===== 원장님 관리 (실제 운영 모드) ===== */
+  function applyServerConsults(list){
+    var arr = list || [];
+    var out = [];
+    for(var i = 0; i < arr.length; i++) out.push(normalizeConsult(arr[i]));
+    consults = out;
+    updateTabDot();
+  }
+  function loadConsultsLive(){
+    if(!adminKey) return;
+    if(consultsLoading) return;
+    consultsLoading = true;
+    $('consultCount').textContent = '불러오는 중…';
+    consultList.innerHTML = '<div class="card empty-card"><p class="loading-line">상담 신청 내역을 불러오고 있어요…</p></div>';
+    apiPost({ action: 'list_consults', adminKey: adminKey }).then(function(res){
+      consultsLoading = false;
+      if(!res || !res.ok){
+        if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+        $('consultCount').textContent = '-';
+        consultList.innerHTML = '<div class="card empty-card"><p class="empty-title">상담 내역을 불러오지 못했어요.</p><p class="empty-sub">' + esc(apiErrMsg(res)) + '</p><button type="button" class="btn-ghost" style="margin-top:12px" data-act="reload-consults">다시 불러오기</button></div>';
+        return;
+      }
+      applyServerConsults(res.consults || []);
+      renderConsults();
+    });
+  }
+  function doAdminLogout(silent){
+    adminKey = '';
+    consults = [];
+    liveGrades = [];
+    adminBody.hidden = true;
+    adminSession.hidden = true;
+    adminLoginBox.hidden = false;
+    adminKeyInput.value = '';
+    setErr('admin-err', '');
+    updateTabDot();
+    if(!silent) toast('로그아웃 되었어요.');
+  }
+  function adminLogin(){
+    if(!IS_LIVE || adminLoginBusy) return;
+    var key = String(adminKeyInput.value || '').trim();
+    setErr('admin-err', '');
+    adminKeyInput.removeAttribute('aria-invalid');
+    if(!key){
+      setErr('admin-err', '원장님 번호를 입력해 주세요.');
+      adminKeyInput.setAttribute('aria-invalid', 'true');
+      try { adminKeyInput.focus(); } catch(e){}
+      return;
+    }
+    adminLoginBusy = true;
+    var lab = $('adminLoginLabel');
+    adminLoginBtn.disabled = true;
+    adminLoginBtn.setAttribute('aria-busy', 'true');
+    if(lab) lab.textContent = '확인 중…';
+    apiPost({ action: 'list_consults', adminKey: key }).then(function(res){
+      adminLoginBusy = false;
+      adminLoginBtn.disabled = false;
+      adminLoginBtn.removeAttribute('aria-busy');
+      if(lab) lab.textContent = '원장님 로그인';
+      if(!res || !res.ok){
+        var em = apiErrMsg(res);
+        setErr('admin-err', em);
+        adminKeyInput.setAttribute('aria-invalid', 'true');
+        if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')) adminKeyInput.value = '';
+        live(em);
+        try { adminKeyInput.focus(); } catch(e){}
+        return;
+      }
+      adminKey = key;
+      adminKeyInput.value = '';
+      adminLoginBox.hidden = true;
+      adminBody.hidden = false;
+      adminSession.hidden = false;
+      applyServerConsults(res.consults || []);
+      renderConsults();
+      renderGradeRecs();
+      toast('원장님 로그인 되었어요.');
+      live('원장님 로그인 되었어요.');
+    });
+  }
+  adminLoginBtn.addEventListener('click', adminLogin);
+  adminKeyInput.addEventListener('input', function(){
+    setErr('admin-err', '');
+    adminKeyInput.removeAttribute('aria-invalid');
+  });
+  adminKeyInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); adminLogin(); }
+  });
+  adminLogoutBtn.addEventListener('click', function(){ doAdminLogout(false); });
+
+  /* ===== 초기화 (저장된 값을 다시 쓰지 않음) ===== */
+  applyMode();
+  updateTabDot();
+})();
+</script>
+</body>
+</html>
