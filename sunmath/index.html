@@ -294,6 +294,110 @@ button:disabled{opacity:.6;cursor:default}
 .admin-session span{min-width:0}
 .loading-line{margin:0;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)}
 
+/* ===== 출결 현황 (학부모 성적·출결 조회) ===== */
+.att-card{margin-top:14px}
+.att-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.att-head h3{margin:0;font-family:var(--font-title);font-weight:700;font-size:20px;line-height:1.2;color:var(--ink)}
+.att-month{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.att-rate-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:11px 14px;border-radius:16px;background:linear-gradient(135deg,#FFF3CF 0%,#FFE7A8 100%);border:1px solid #F3CF7A}
+.att-rate-k{font-size:13px;font-weight:800;color:#7A4200}
+.att-rate-v{font-family:var(--font-title);font-weight:700;font-size:30px;line-height:1.1;color:var(--orange-text);white-space:nowrap}
+.att-rate-v small{font-family:var(--font-body);font-size:13.5px;font-weight:800;margin-left:1px}
+.att-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.att-pill{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--cream);border:1px solid var(--line-soft);color:#5C4638}
+.att-pill b{font-weight:800;color:var(--ink)}
+.att-pill.p-present{background:#E9F6E2;border-color:#BFE3B1;color:#23611A}
+.att-pill.p-late{background:#FFF4C2;border-color:#F0D97A;color:#7A4200}
+.att-pill.p-absent{background:#FFE7E3;border-color:#F3B9B1;color:#9C1C15}
+.att-pill.p-done{background:#E2F3F0;border-color:#A9DCD5;color:#0F5A52}
+.att-pill.p-pending{background:var(--orange-fill);border-color:var(--orange-fill);color:#fff;box-shadow:0 2px 0 #992B00}
+.att-pill.p-pending b{color:#fff}
+.att-list{list-style:none;margin:12px 0 0;padding:0;border-top:1px dashed #EBCFB6}
+.att-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:1px dashed #EBCFB6}
+.att-list li:last-child{border-bottom:none}
+.att-date{flex:none;min-width:82px;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.att-date small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.att-li-main{flex:1;min-width:0}
+.att-note{margin:4px 0 0;font-size:12.5px;font-weight:700;color:#6B4A35;line-height:1.5}
+.att-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none}
+.att-badge.b-present{background:#E9F6E2;color:#23611A}
+.att-badge.b-late{background:#FFF0A8;color:#7A4200}
+.att-badge.b-absent{background:#FFE1DD;color:#A8231A}
+.att-badge.b-done{background:#DDF1EE;color:#0F5A52}
+.att-badge.b-none{background:#F3E7DA;color:var(--muted)}
+.att-empty-note{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--cream);border:1px dashed var(--line-soft);font-size:13px;color:var(--muted);font-weight:700;text-align:center;line-height:1.55}
+
+/* ===== 원장님 관리 : 하위 탭 ===== */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;background:#FFF0D6;border:1px solid var(--line-soft);border-radius:16px;margin:0 0 12px}
+.segbtn{min-height:46px;border:none;border-radius:12px;background:transparent;color:#7A5B48;font-size:14px;font-weight:800;padding:0 4px;transition:background .12s,color .12s,box-shadow .12s;white-space:nowrap}
+.segbtn.is-on{background:#fff;color:var(--orange-text);box-shadow:0 2px 0 rgba(180,90,30,.18)}
+.segbtn:active{transform:scale(.98)}
+
+/* ===== 원장님 관리 : 출결 체크 ===== */
+.att-date-card{padding:14px 14px 12px}
+.att-date-row{display:flex;align-items:center;gap:10px}
+.att-date-row label{flex:none;font-size:13.5px;font-weight:800;color:var(--ink)}
+.att-date-row input[type=date]{flex:1;min-width:0;min-height:48px;border:1.5px solid var(--input-line);border-radius:14px;background:var(--field-bg);padding:0 12px;font-size:16px;font-weight:700;color:var(--ink);appearance:none;-webkit-appearance:none;outline:none}
+.att-date-row input[type=date]:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,78,0,.16);background:#fff}
+.att-count-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.att-count{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--cream);border:1px solid var(--line-soft);color:#5C4638}
+.att-count b{font-weight:800;color:var(--ink)}
+.att-count.c-present b{color:#23611A}
+.att-count.c-late b{color:#7A4200}
+.att-count.c-absent b{color:#A8231A}
+.att-count.c-done b{color:#0F5A52}
+.att-count.c-none b{color:var(--muted)}
+.att-stu{padding:12px 12px 12px}
+.att-stu-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.att-stu-name{font-size:16.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.att-stu-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.att-btn{min-height:48px;border-radius:14px;border:1.5px solid #EDC4A6;background:var(--field-bg);color:#4B392E;font-size:15px;font-weight:800;transition:background .12s,border-color .12s,color .12s,transform .08s}
+.att-btn:active{transform:scale(.97)}
+.att-btn[aria-pressed="true"].t-present{background:#2E7D24;border-color:#2E7D24;color:#fff;box-shadow:0 2px 0 #1D5316}
+.att-btn[aria-pressed="true"].t-late{background:#C98F00;border-color:#C98F00;color:#fff;box-shadow:0 2px 0 #8F6600}
+.att-btn[aria-pressed="true"].t-absent{background:#C5301F;border-color:#C5301F;color:#fff;box-shadow:0 2px 0 #8A1E12}
+.att-btn:disabled{opacity:.6}
+.att-drawer{margin-top:10px;padding:12px;border-radius:16px;background:#FFF6EE;border:1.5px solid var(--line)}
+.att-drawer .field{margin-bottom:10px}
+.att-drawer .flabel{font-size:13.5px;margin-bottom:6px}
+.att-drawer input[type=text],.att-drawer input[type=date]{width:100%;min-height:48px;border:1.5px solid var(--input-line);border-radius:14px;background:#fff;padding:10px 12px;font-size:16px;font-weight:600;color:var(--ink);appearance:none;-webkit-appearance:none;outline:none}
+.att-drawer input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,78,0,.16)}
+.att-drawer .chips{gap:6px}
+.att-drawer .chip{min-height:44px;font-size:13px;padding:0 12px}
+.att-drawer-actions{display:flex;gap:8px;margin-top:12px}
+.att-drawer-actions .btn-save{flex:1;min-height:48px;border:none;border-radius:14px;background:var(--orange-fill);color:#fff;font-size:15px;font-weight:800;box-shadow:0 3px 0 #992B00}
+.att-drawer-actions .btn-cancel{flex:none;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line-soft);background:#fff;color:#8A4A2A;font-size:14px;font-weight:800}
+.pending-card{border:1.5px solid #F2B57A;background:linear-gradient(180deg,#FFF4E4 0%,#FFFFFF 65%);padding:11px 12px}
+.pending-row{display:flex;align-items:center;gap:10px}
+.pending-main{flex:1;min-width:0}
+.pending-name{font-size:15px;font-weight:800;color:var(--ink)}
+.pending-meta{margin-top:2px;font-size:12.5px;font-weight:700;color:#6B4A35;line-height:1.5}
+.pending-meta b{color:#A8231A}
+.pending-btn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:none;background:#1A7F74;color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 2px 0 #0F5A52}
+.pending-btn:active{transform:scale(.97)}
+.pending-btn:disabled{opacity:.6}
+.roster-box{padding:0 14px;margin-top:14px}
+.roster-box summary{list-style:none;min-height:54px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--orange-text);cursor:pointer}
+.roster-box summary::-webkit-details-marker{display:none}
+.roster-box summary .sum-txt{flex:1;min-width:0}
+.roster-box summary::after{content:"+";font-size:20px;font-weight:800;line-height:1}
+.roster-box[open] summary::after{content:"−"}
+.roster-inner{padding:0 0 12px;border-top:1px dashed #EBCFB6}
+.roster-form{margin-top:12px}
+.roster-form .field{margin-bottom:10px}
+.btn-add{width:100%;min-height:50px;border:none;border-radius:14px;background:var(--orange-fill);color:#fff;font-size:15.5px;font-weight:800;box-shadow:0 3px 0 #992B00}
+.btn-add:active{transform:translateY(2px);box-shadow:0 1px 0 #992B00}
+.roster-list{margin-top:2px}
+.roster-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #EBCFB6;flex-wrap:wrap}
+.roster-row:last-child{border-bottom:none}
+.roster-row-main{flex:1;min-width:0}
+.roster-row-name{font-size:14.5px;font-weight:800;color:var(--ink)}
+.roster-row-sub{font-size:12px;font-weight:700;color:var(--muted);margin-top:1px}
+.stu-chips{margin-top:0}
+.stu-chip{min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #EDC4A6;background:var(--cream);color:#4B392E;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.stu-chip:active{transform:scale(.96)}
+.att-loading{margin:12px 0 0}
+
 @media (max-width:360px){
   .brand{font-size:40px}
   .two-col{grid-template-columns:1fr}
@@ -360,16 +464,8 @@ button:disabled{opacity:.6;cursor:default}
         </div>
 
         <div class="field">
-          <div class="flabel" id="lbl-grade">학년 <span class="req">필수</span></div>
-          <div class="chips" role="group" aria-labelledby="lbl-grade" id="c-grade">
-            <button type="button" class="chip" data-group="grade" data-v="초1~3" aria-pressed="false">초1~3</button>
-            <button type="button" class="chip" data-group="grade" data-v="초4~6" aria-pressed="false">초4~6</button>
-            <button type="button" class="chip" data-group="grade" data-v="중1" aria-pressed="false">중1</button>
-            <button type="button" class="chip" data-group="grade" data-v="중2" aria-pressed="false">중2</button>
-            <button type="button" class="chip" data-group="grade" data-v="중3" aria-pressed="false">중3</button>
-            <button type="button" class="chip" data-group="grade" data-v="고1" aria-pressed="false">고1</button>
-            <button type="button" class="chip" data-group="grade" data-v="고2~3" aria-pressed="false">고2~3</button>
-          </div>
+          <label class="flabel" for="c-grade">학년 <span class="req">필수</span></label>
+          <input id="c-grade" type="text" maxlength="20" autocomplete="off" placeholder="예: 초5, 중2, 예비중1">
           <p class="err" id="c-grade-err" hidden></p>
         </div>
 
@@ -497,10 +593,10 @@ button:disabled{opacity:.6;cursor:default}
   <section id="tab-grade" class="panel" role="tabpanel" aria-labelledby="tabbtn-grade" hidden>
     <div class="sec-head">
       <div class="sec-head-row">
-        <h2 class="sec-title">성적 조회</h2>
+        <h2 class="sec-title">성적·출결 조회</h2>
         <span class="badge badge-soon" id="gradeBadge">준비 중 · 학부모 안전 조회 시안</span>
       </div>
-      <p class="sec-sub">원장님이 등록한 월별 단원평가 점수와 코멘트를 확인하는 화면이에요.</p>
+      <p class="sec-sub">원장님이 등록한 월별 단원평가 점수와 코멘트, 출결 현황을 한 번에 확인하는 화면이에요.</p>
     </div>
 
     <div class="card lookup-card">
@@ -513,7 +609,7 @@ button:disabled{opacity:.6;cursor:default}
         <input id="g-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리">
       </div>
       <p class="err" id="g-err" hidden></p>
-      <button type="button" class="btn-primary" id="gradeLookupBtn" style="margin-top:4px">성적 조회하기</button>
+      <button type="button" class="btn-primary" id="gradeLookupBtn" style="margin-top:4px">성적·출결 조회하기</button>
       <div class="demo-pick" id="demoPick">
         <span class="demo-label">시연용 예시 학생 불러오기</span>
         <div class="demo-btns">
@@ -525,7 +621,7 @@ button:disabled{opacity:.6;cursor:default}
 
     <div id="gradeResult" hidden></div>
 
-    <p class="foot-note" id="gradeFootNote">실제 운영 시에는 Google Sheets와 Apps Script(서버 인증)로 연결되어, 학생 이름과 번호 뒤 4자리가 맞을 때만 원장님이 등록한 성적이 조회됩니다.</p>
+    <p class="foot-note" id="gradeFootNote">실제 운영 시에는 Google Sheets와 Apps Script(서버 인증)로 연결되어, 학생 이름과 번호 뒤 4자리가 맞을 때만 원장님이 등록한 성적과 출결 기록이 조회됩니다.</p>
   </section>
 
   <!-- ================= TAB 3 : 원장님 관리 ================= -->
@@ -557,17 +653,87 @@ button:disabled{opacity:.6;cursor:default}
       <button type="button" class="mini-btn mini-ghost" id="adminLogout">로그아웃</button>
     </div>
 
+    <div class="seg" role="tablist" aria-label="원장님 관리 메뉴" id="adminSeg">
+      <button type="button" class="segbtn is-on" role="tab" aria-selected="true" data-sub="consults" id="segbtn-consults">상담 내역</button>
+      <button type="button" class="segbtn" role="tab" aria-selected="false" data-sub="attend" id="segbtn-attend">출결 관리</button>
+      <button type="button" class="segbtn" role="tab" aria-selected="false" data-sub="grades" id="segbtn-grades">성적 등록</button>
+    </div>
+
+    <div id="sub-consults" class="subpanel">
     <div class="sub-head">
       <h3 class="sub-title">상담 신청 내역</h3>
       <span class="count-pill" id="consultCount">0건</span>
     </div>
     <div id="consultList" class="stack"></div>
     <p class="foot-note" id="adminListNote" hidden>실제 운영 모드에서는 구글 시트의 ‘상담신청’ 탭에서도 상담 내역을 확인·수정·삭제할 수 있어요.</p>
+    </div>
 
+    <div id="sub-attend" class="subpanel" hidden>
+      <div id="pendingWrap" hidden>
+        <div class="sub-head">
+          <h3 class="sub-title">보강 대기</h3>
+          <span class="count-pill" id="pendingCount">0건</span>
+        </div>
+        <div id="pendingList" class="stack"></div>
+      </div>
+
+      <div class="sub-head">
+        <h3 class="sub-title">출결 체크</h3>
+        <span class="count-pill" id="attCountPill">0명</span>
+      </div>
+      <div class="card att-date-card">
+        <div class="att-date-row">
+          <label for="attDate">날짜</label>
+          <input id="attDate" type="date">
+        </div>
+        <div class="att-count-row" id="attCountRow"></div>
+      </div>
+
+      <div id="attStudentList" class="stack" style="margin-top:12px"></div>
+      <div id="attRosterEmpty" class="card empty-card" hidden>
+        <p class="empty-title">등록된 학생이 없어요.</p>
+        <p class="empty-sub">아래 ‘학생 명단 관리’에서 학생을 먼저 등록하면 여기에 출결 버튼이 나타나요.</p>
+      </div>
+
+      <details class="card roster-box" id="rosterBox">
+        <summary><span class="sum-txt">학생 명단 관리 · 등록 / 숨김</span><span class="count-pill" id="rosterCount">0명</span></summary>
+        <div class="roster-inner">
+          <form id="studentForm" class="roster-form" novalidate>
+            <div class="two-col">
+              <div class="field">
+                <label class="flabel" for="s-name">학생 이름 <span class="req">필수</span></label>
+                <input id="s-name" type="text" maxlength="20" autocomplete="off" placeholder="예: 김민수">
+              </div>
+              <div class="field">
+                <label class="flabel" for="s-pin">번호 뒤 4자리 <span class="req">필수</span></label>
+                <input id="s-pin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 1234">
+              </div>
+            </div>
+            <div class="field">
+              <label class="flabel" for="s-grade">학년 <span class="opt">선택</span></label>
+              <input id="s-grade" type="text" maxlength="20" autocomplete="off" placeholder="예: 초5, 중2, 예비중1">
+            </div>
+            <p class="err" id="s-err" hidden></p>
+            <button type="submit" class="btn-add" id="studentAddBtn">+ 학생 등록</button>
+            <p class="form-note">등록한 학생은 위 출결 체크에 자동으로 나타나고, ‘성적 등록’에서도 이름을 한 번에 채울 수 있어요.</p>
+          </form>
+          <div class="sub-head" style="margin-top:14px;margin-left:0;margin-right:0">
+            <h4 class="sub-title" style="font-size:15px">등록된 학생</h4>
+          </div>
+          <div id="rosterList" class="roster-list"></div>
+        </div>
+      </details>
+    </div>
+
+    <div id="sub-grades" class="subpanel" hidden>
     <div class="sub-head">
       <h3 class="sub-title">성적 기록 등록</h3>
     </div>
     <form id="gradeForm" class="card form-card" novalidate>
+      <div class="field" id="gradeStuField" hidden>
+        <div class="flabel">등록된 학생에서 불러오기 <span class="opt">탭하면 자동 입력</span></div>
+        <div class="chips stu-chips" id="gradeStuChips"></div>
+      </div>
       <div class="two-col">
         <div class="field">
           <label class="flabel" for="a-name">학생 이름 <span class="req">필수</span></label>
@@ -597,7 +763,7 @@ button:disabled{opacity:.6;cursor:default}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M7 3v5h8"/><path d="M7 21v-7h10v7"/></svg>
         <span id="gradeSaveLabel">성적 기록 저장</span>
       </button>
-      <p class="form-note" id="gradeSaveNote">저장하면 ‘성적 조회’ 탭에 바로 반영돼요.</p>
+      <p class="form-note" id="gradeSaveNote">저장하면 ‘성적·출결 조회’ 탭에 바로 반영돼요.</p>
     </form>
 
     <div class="sub-head">
@@ -606,6 +772,7 @@ button:disabled{opacity:.6;cursor:default}
     </div>
     <div id="gradeRecList" class="card list-card"></div>
     <p class="foot-note" id="adminGradeNote" hidden>전체 성적 기록은 구글 시트의 ‘학생성적’ 탭에서 확인·수정할 수 있어요. 여기에는 이번에 새로 등록한 기록만 보여요.</p>
+    </div>
     </div>
   </section>
 
@@ -622,7 +789,7 @@ button:disabled{opacity:.6;cursor:default}
   </button>
   <button type="button" class="tabbtn" role="tab" id="tabbtn-grade" aria-selected="false" aria-controls="tab-grade" data-tab="grade">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7"/><path d="M12 20V5"/><path d="M17 20v-10"/></svg>
-    <span>성적 조회</span>
+    <span>성적·출결</span>
   </button>
   <button type="button" class="tabbtn" role="tab" id="tabbtn-admin" aria-selected="false" aria-controls="tab-admin" data-tab="admin">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
@@ -646,6 +813,8 @@ button:disabled{opacity:.6;cursor:default}
   var IS_LIVE = !!API_ENDPOINT;
   var KEY_CONSULTS = 'sm_consults';
   var KEY_GRADES = 'sm_grades';
+  var KEY_STUDENTS = 'sm_students';
+  var KEY_ATT = 'sm_attendance';
   var PHONE = '010-9287-7810';
   var ADDRESS = '양주시 옥정동로 185, 옥정레이크스카이 203호';
   var STATUS = {
@@ -653,6 +822,19 @@ button:disabled{opacity:.6;cursor:default}
     'contacted': { label: '연락 완료', cls: 's-contacted' },
     'booked': { label: '상담 예약', cls: 's-booked' }
   };
+  var ATT_STATUS = {
+    '출석': { label: '출석', cls: 'b-present' },
+    '지각': { label: '지각', cls: 'b-late' },
+    '결석': { label: '결석', cls: 'b-absent' },
+    '보강완료': { label: '보강완료', cls: 'b-done' }
+  };
+  var ABS_CHIPS = ['감기/몸살', '학교행사', '가족일정'];
+
+  /* ===== 미리보기용 예시 학생 명단 ===== */
+  var DEMO_STUDENTS = [
+    { row: 0, createdAt: '', name: '김민수', last4: '1234', grade: '중2', memo: '', active: 'Y', demo: true },
+    { row: 0, createdAt: '', name: '이서연', last4: '5678', grade: '초5', memo: '', active: 'Y', demo: true }
+  ];
 
   /* ===== 시연용 예시 성적 (저장소에 쓰지 않는 고정 데이터) ===== */
   var DEMO_GRADES = [
@@ -667,6 +849,82 @@ button:disabled{opacity:.6;cursor:default}
   ];
 
   var RAYS_D = 'M23 74L9 74 M25.3 59.5L12 55.1 M32 46.4L20.6 38.1 M42.4 36L34.1 24.6 M55.5 29.3L51.1 16 M70 27L70 13 M84.5 29.3L88.9 16 M97.6 36L105.9 24.6 M108 46.4L119.4 38.1 M114.7 59.5L128 55.1 M117 74L131 74';
+
+  /* ===== 날짜 도우미 (KST 기준) ===== */
+  function pad2(n){ return n < 10 ? '0' + n : String(n); }
+  function ymdLocal(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayKstStr(){
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch(e){}
+    return ymdLocal(new Date());
+  }
+  function shiftYmd(ymd, days){
+    var p = String(ymd || '').split('-');
+    if(p.length !== 3) return ymd;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + days);
+    return ymdLocal(d);
+  }
+  function weekdayKo(ymd){
+    var p = String(ymd || '').split('-');
+    if(p.length !== 3) return '';
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if(isNaN(d.getTime())) return '';
+    return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + '요일';
+  }
+  function fmtMonth(ym){
+    var m = String(ym || '').match(/^(\d{4})-(\d{2})/);
+    if(!m) return ym || '';
+    return m[1] + '년 ' + Number(m[2]) + '월';
+  }
+  function recentDateList(count){
+    var today = todayKstStr();
+    var out = [];
+    for(var i = count - 1; i >= 0; i--) out.push(shiftYmd(today, -2 * i));
+    return out;
+  }
+
+  /* ===== 미리보기용 예시 출결 (저장소에 쓰지 않는 고정 데이터) ===== */
+  function buildDemoAtt(name, pin, count, special){
+    var dates = recentDateList(count);
+    var len = dates.length;
+    var out = [];
+    for(var i = 0; i < len; i++){
+      var fromEnd = len - 1 - i;
+      var sp = special[fromEnd] || { status: '출석' };
+      out.push({
+        id: 'demo-att-' + pin + '-' + i,
+        date: dates[i],
+        name: name,
+        last4: pin,
+        status: sp.status,
+        reason: sp.reason || '',
+        makeupDate: sp.makeupDate || '',
+        memo: sp.memo || '',
+        demo: true
+      });
+    }
+    return out;
+  }
+  function demoAttendanceAll(){
+    var today = todayKstStr();
+    return buildDemoAtt('김민수', '1234', 6, {
+      4: { status: '지각' },
+      2: { status: '보강완료', reason: '감기', makeupDate: shiftYmd(today, -3), memo: '[보강완료]' }
+    }).concat(buildDemoAtt('이서연', '5678', 6, {
+      1: { status: '지각' },
+      0: { status: '결석', reason: '학교 행사', makeupDate: shiftYmd(today, 2) }
+    }));
+  }
+  function demoAttendanceFor(name, pin){
+    var key = normName(name);
+    var all = demoAttendanceAll().filter(function(r){
+      return normName(r.name) === key && String(r.last4) === String(pin);
+    });
+    return all.sort(function(a, b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  }
 
   /* ===== 저장소 (로드 시에는 읽기만 하고 덮어쓰지 않음) ===== */
   function loadList(key){
@@ -685,11 +943,26 @@ button:disabled{opacity:.6;cursor:default}
 
   /* ===== 상태 ===== */
   var activeTab = 'consult';
-  var formState = { grade:'', areas:{}, time:'' };
+  var formState = { areas:{}, time:'' };
   var pendingDel = null;
   var pendingGDel = null;
   var lastConsult = null;
   var lastLookup = null;
+
+  /* ===== 출결·학생 명단 상태 ===== */
+  var adminSub = 'consults';
+  var students = [];
+  var studentsLoaded = false;
+  var studentsLoading = false;
+  var attDate = todayKstStr();
+  var attRecords = [];
+  var pendingMakeups = [];
+  var attLoaded = false;
+  var attLoading = false;
+  var attBusyKey = '';
+  var openAbsKey = '';
+  var pendingArchiveKey = '';
+  var studentSaving = false;
 
   /* ===== 실제 운영 모드 상태 ===== */
   var adminKey = '';            // 원장님 번호 — 로그인 후 메모리에만 보관(저장소에 쓰지 않음)
@@ -706,6 +979,7 @@ button:disabled{opacity:.6;cursor:default}
   var formSec = $('consultFormSec');
   var doneSec = $('doneSec');
   var elName = $('c-name');
+  var elGrade = $('c-grade');
   var elSchool = $('c-school');
   var elPhone = $('c-phone');
   var elMemo = $('c-memo');
@@ -735,6 +1009,22 @@ button:disabled{opacity:.6;cursor:default}
   var adminLoginBtn = $('adminLoginBtn');
   var adminLogoutBtn = $('adminLogout');
   var gradeLookupBtn = $('gradeLookupBtn');
+  var adminSeg = $('adminSeg');
+  var attDateInput = $('attDate');
+  var attCountRow = $('attCountRow');
+  var attCountPill = $('attCountPill');
+  var attStudentList = $('attStudentList');
+  var attRosterEmpty = $('attRosterEmpty');
+  var pendingList = $('pendingList');
+  var pendingWrap = $('pendingWrap');
+  var rosterList = $('rosterList');
+  var studentForm = $('studentForm');
+  var sName = $('s-name');
+  var sPin = $('s-pin');
+  var sGrade = $('s-grade');
+  var sErr = $('s-err');
+  var gradeStuField = $('gradeStuField');
+  var gradeStuChips = $('gradeStuChips');
 
   /* ===== 유틸 ===== */
   function esc(s){
@@ -850,7 +1140,9 @@ button:disabled{opacity:.6;cursor:default}
     if(code === 'TOO_MANY_ATTEMPTS') return '확인 횟수를 초과했어요. 잠시(약 10분) 뒤에 다시 시도해 주세요.';
     if(code === 'ADMIN_NOT_CONFIGURED') return '원장님 번호 설정이 아직 안 됐어요. 설치 안내대로 ADMIN_KEY를 먼저 바꿔 주세요.';
     if(code === 'BAD_ADMIN_KEY') return '원장님 번호가 맞지 않아요. 다시 확인해 주세요.';
-    if(code === 'ROW_CHANGED' || code === 'ROW_NOT_FOUND') return '상담 내역이 바뀌었어요. 새로 불러온 뒤 다시 시도해 주세요.';
+    if(code === 'DUPLICATE_STUDENT') return '이미 명단에 등록된 학생이에요. (같은 이름·번호 뒤 4자리)';
+    if(code === 'INVALID_STATE') return '지금 상태에서는 처리할 수 없어요. 새로 불러온 뒤 다시 시도해 주세요.';
+    if(code === 'ROW_CHANGED' || code === 'ROW_NOT_FOUND') return '내역이 바뀌었어요. 새로 불러온 뒤 다시 시도해 주세요.';
     if(code === 'BUSY') return '지금 요청이 몰리고 있어요. 잠시 후 다시 시도해 주세요.';
     if(code === 'NETWORK') return '연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
     return '잠시 문제가 생겼어요. 조금 뒤에 다시 시도해 주세요.';
@@ -913,23 +1205,24 @@ button:disabled{opacity:.6;cursor:default}
     gb.classList.remove('badge-soon');
     gb.classList.add('badge-live');
     $('demoPick').hidden = true;
-    $('gradeFootNote').textContent = '학생 이름과 학부모 번호 뒤 4자리가 모두 맞을 때만 원장님이 등록한 성적이 조회됩니다. 다른 학생의 정보는 보이지 않아요.';
+    $('gradeFootNote').textContent = '학생 이름과 학부모 번호 뒤 4자리가 모두 맞을 때만 원장님이 등록한 성적과 출결 기록이 조회됩니다. 다른 학생의 정보는 보이지 않아요.';
     // 3) 원장님 관리
     $('adminBadge').textContent = '원장님 전용';
-    $('adminSub').textContent = '원장님 번호로 로그인하면 상담 신청 내역 확인과 성적 등록을 할 수 있어요.';
+    $('adminSub').textContent = '원장님 번호로 로그인하면 상담 신청 내역 확인, 출결 관리, 성적 등록을 할 수 있어요.';
     adminLoginBox.hidden = false;
     adminBody.hidden = true;
     adminSession.hidden = true;
     $('adminListNote').hidden = false;
     $('adminGradeNote').hidden = false;
     $('gradeListTitle').textContent = '이번에 등록한 성적 기록';
-    $('gradeSaveNote').textContent = '저장하면 구글 시트 ‘학생성적’ 탭에 추가되고, ‘성적 조회’ 탭에 바로 반영돼요.';
+    $('gradeSaveNote').textContent = '저장하면 구글 시트 ‘학생성적’ 탭에 추가되고, ‘성적·출결 조회’ 탭에 바로 반영돼요.';
     $('tabDot').hidden = true;
   }
 
   /* ===== 탭 ===== */
   function setTab(name){
     activeTab = name;
+    try { toastEl.classList.remove('show'); clearTimeout(toastTimer); } catch(e){}
     var btns = document.querySelectorAll('.tabbtn');
     Array.prototype.forEach.call(btns, function(b){
       var on = b.dataset.tab === name;
@@ -948,14 +1241,22 @@ button:disabled{opacity:.6;cursor:default}
           adminBody.hidden = false;
           adminSession.hidden = false;
           renderGradeRecs();
+          renderGradeStuChips();
           loadConsultsLive();
+          if(adminSub === 'attend'){
+            loadStudentsLive();
+            refreshAttendance();
+          } else if(!studentsLoaded){
+            loadStudentsLive();
+          }
         } else {
           adminLoginBox.hidden = false;
           adminBody.hidden = true;
           adminSession.hidden = true;
         }
       } else {
-        renderConsults(); renderGradeRecs();
+        renderConsults(); renderGradeRecs(); renderGradeStuChips();
+        if(adminSub === 'attend'){ refreshStudents(); loadAttendancePreview(); }
       }
     }
     window.scrollTo(0, 0);
@@ -988,14 +1289,7 @@ button:disabled{opacity:.6;cursor:default}
     if(!chip) return;
     var grp = chip.dataset.group;
     var val = chip.dataset.v;
-    if(grp === 'grade'){
-      formState.grade = val;
-      var gc = document.querySelectorAll('#c-grade .chip');
-      Array.prototype.forEach.call(gc, function(b){
-        b.setAttribute('aria-pressed', b === chip ? 'true' : 'false');
-      });
-      setErr('c-grade-err', '');
-    } else if(grp === 'areas'){
+    if(grp === 'areas'){
       if(formState.areas[val]) delete formState.areas[val];
       else formState.areas[val] = true;
       chip.setAttribute('aria-pressed', formState.areas[val] ? 'true' : 'false');
@@ -1009,6 +1303,9 @@ button:disabled{opacity:.6;cursor:default}
   });
   elName.addEventListener('input', function(){
     if(elName.value.trim()){ setErr('c-name-err', ''); elName.removeAttribute('aria-invalid'); }
+  });
+  elGrade.addEventListener('input', function(){
+    if(elGrade.value.trim()){ setErr('c-grade-err', ''); elGrade.removeAttribute('aria-invalid'); }
   });
   elPhone.addEventListener('input', function(){
     elPhone.value = fmtPhone(elPhone.value);
@@ -1033,9 +1330,11 @@ button:disabled{opacity:.6;cursor:default}
     setErr('c-consent-err', '');
     consentBox.classList.remove('invalid');
     elName.removeAttribute('aria-invalid');
+    elGrade.removeAttribute('aria-invalid');
     elPhone.removeAttribute('aria-invalid');
 
     var name = elName.value.trim();
+    var grade = elGrade.value.trim();
     var school = elSchool.value.trim();
     var memo = elMemo.value.trim();
     var digits = digitsOf(elPhone.value);
@@ -1046,9 +1345,10 @@ button:disabled{opacity:.6;cursor:default}
       elName.setAttribute('aria-invalid', 'true');
       first = first || elName;
     }
-    if(!formState.grade){
-      setErr('c-grade-err', '학년을 선택해 주세요.');
-      first = first || document.querySelector('#c-grade .chip');
+    if(!grade){
+      setErr('c-grade-err', '학년을 입력해 주세요. (예: 초5, 중2, 예비중1)');
+      elGrade.setAttribute('aria-invalid', 'true');
+      first = first || elGrade;
     }
     if(!digits){
       setErr('c-phone-err', '학부모 연락처를 입력해 주세요.');
@@ -1080,7 +1380,7 @@ button:disabled{opacity:.6;cursor:default}
     return {
       id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       name: name,
-      grade: formState.grade,
+      grade: grade,
       school: school,
       phone: phone,
       areas: areas,
@@ -1193,10 +1493,11 @@ button:disabled{opacity:.6;cursor:default}
 
   function resetConsultForm(){
     consultForm.reset();
-    formState = { grade:'', areas:{}, time:'' };
+    formState = { areas:{}, time:'' };
     var chips = consultForm.querySelectorAll('.chip');
     Array.prototype.forEach.call(chips, function(b){ b.setAttribute('aria-pressed', 'false'); });
     elName.removeAttribute('aria-invalid');
+    elGrade.removeAttribute('aria-invalid');
     elPhone.removeAttribute('aria-invalid');
     setErr('c-name-err', '');
     setErr('c-grade-err', '');
@@ -1398,7 +1699,7 @@ button:disabled{opacity:.6;cursor:default}
     out += '</svg>';
     return out;
   }
-  function resultHtml(recs){
+  function gradeCardHtml(recs){
     var recent = recs.slice(-6);
     var scores = recs.map(function(r){ return r.score; });
     var sum = scores.reduce(function(a, b){ return a + b; }, 0);
@@ -1437,12 +1738,112 @@ button:disabled{opacity:.6;cursor:default}
     return html;
   }
 
+  /* ===== 출결 현황 (학부모 조회) ===== */
+  function summarizeAttendance(recs){
+    var month = todayKstStr().slice(0, 7);
+    var s = { month: month, present: 0, late: 0, absent: 0, makeupDone: 0, pendingMakeup: 0, rate: null };
+    var total = 0;
+    for(var i = 0; i < recs.length; i++){
+      var r = recs[i];
+      if(r.status === '결석') s.pendingMakeup++;
+      if(String(r.date || '').slice(0, 7) !== month) continue;
+      total++;
+      if(r.status === '출석') s.present++;
+      else if(r.status === '지각') s.late++;
+      else if(r.status === '결석') s.absent++;
+      else if(r.status === '보강완료') s.makeupDone++;
+    }
+    if(total > 0) s.rate = Math.round(((s.present + s.late + s.makeupDone) / total) * 100);
+    return s;
+  }
+  function normalizeAttendance(a){
+    if(!a || !a.records || typeof a.records.length !== 'number') return null;
+    var recs = [];
+    for(var i = 0; i < a.records.length; i++){
+      var r = a.records[i] || {};
+      recs.push({
+        date: String(r.date || ''),
+        status: String(r.status || ''),
+        reason: String(r.reason || ''),
+        makeupDate: String(r.makeupDate || ''),
+        memo: String(r.memo || '')
+      });
+    }
+    recs.sort(function(x, y){ return x.date < y.date ? 1 : (x.date > y.date ? -1 : 0); });
+    var sum = a.summary;
+    if(!sum || typeof sum !== 'object') sum = summarizeAttendance(recs);
+    return {
+      summary: {
+        month: String(sum.month || todayKstStr().slice(0, 7)),
+        present: Number(sum.present || 0),
+        late: Number(sum.late || 0),
+        absent: Number(sum.absent || 0),
+        makeupDone: Number(sum.makeupDone || 0),
+        pendingMakeup: Number(sum.pendingMakeup || 0),
+        rate: (sum.rate == null) ? null : Number(sum.rate)
+      },
+      records: recs.slice(0, 30)
+    };
+  }
+  function attendanceCardHtml(att){
+    if(!att){
+      return '<div class="card att-card"><div class="att-head"><h3>출결 현황</h3></div><p class="att-empty-note" id="attNoData">출결 정보를 불러오지 못했어요. 잠시 후 다시 조회해 주세요.</p></div>';
+    }
+    var s = att.summary || summarizeAttendance(att.records);
+    var recs = att.records || [];
+    var html = '<div class="card att-card">';
+    html += '<div class="att-head"><h3>출결 현황</h3><span class="att-month">' + esc(fmtMonth(s.month)) + ' 기준</span></div>';
+    html += '<div class="att-rate-row"><span class="att-rate-k">이번 달 출석률</span><span class="att-rate-v" id="attRateVal">' + (s.rate == null ? '—' : s.rate + '<small>%</small>') + '</span></div>';
+    html += '<div class="att-pills" id="attPills">';
+    html += '<span class="att-pill p-present">출석 <b>' + s.present + '</b></span>';
+    html += '<span class="att-pill p-late">지각 <b>' + s.late + '</b></span>';
+    html += '<span class="att-pill p-absent">결석 <b>' + s.absent + '</b></span>';
+    html += '<span class="att-pill p-done">보강 완료 <b>' + s.makeupDone + '</b></span>';
+    if(s.pendingMakeup > 0){
+      html += '<span class="att-pill p-pending" id="attPendingPill">보강 대기 <b>' + s.pendingMakeup + '</b></span>';
+    }
+    html += '</div>';
+    if(!recs.length){
+      html += '<p class="att-empty-note">아직 등록된 출결 기록이 없어요.</p>';
+    } else {
+      html += '<ul class="att-list" id="attList">';
+      for(var i = 0; i < recs.length; i++){
+        var r = recs[i];
+        var st = ATT_STATUS[r.status] || { cls: 'b-none', label: r.status || '-' };
+        html += '<li><div class="att-date">' + esc(r.date) + '<small>' + esc(weekdayKo(r.date)) + '</small></div>';
+        html += '<div class="att-li-main"><span class="att-badge ' + st.cls + '">' + esc(st.label) + '</span>';
+        if(r.status === '결석' || r.status === '보강완료'){
+          html += '<p class="att-note">사유: ' + esc(r.reason || '미입력') + ' · 보강일: ' + esc(r.makeupDate || '미정') + '</p>';
+        } else if(r.memo){
+          html += '<p class="att-note">' + esc(r.memo) + '</p>';
+        }
+        html += '</div></li>';
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function resultHtml(recs, attendance, fallbackName){
+    var html = '';
+    if(!recs || !recs.length){
+      html += '<div class="card result-card"><div class="stu-head">' + miniSun('stu-sun');
+      html += '<div style="min-width:0"><div class="stu-name">' + esc(fallbackName || '') + ' 학생</div>';
+      html += '<div class="stu-meta">아직 등록된 성적 기록이 없어요</div></div></div>';
+      html += '<p class="att-empty-note">원장님이 성적을 등록하면 이곳에 점수와 그래프가 표시돼요.</p></div>';
+    } else {
+      html += gradeCardHtml(recs);
+    }
+    html += attendanceCardHtml(attendance);
+    return html;
+  }
+
   /* ===== 성적 조회 ===== */
   function setLookupBusy(on){
     if(!gradeLookupBtn) return;
     gradeLookupBtn.disabled = !!on;
     if(on){ gradeLookupBtn.setAttribute('aria-busy', 'true'); gradeLookupBtn.textContent = '조회 중…'; }
-    else { gradeLookupBtn.removeAttribute('aria-busy'); gradeLookupBtn.textContent = '성적 조회하기'; }
+    else { gradeLookupBtn.removeAttribute('aria-busy'); gradeLookupBtn.textContent = '성적·출결 조회하기'; }
   }
   function doLookup(nameRaw, pinRaw, opts){
     opts = opts || {};
@@ -1477,18 +1878,21 @@ button:disabled{opacity:.6;cursor:default}
           return;
         }
         var liveRecs = mapServerRecords(res, name);
-        if(!liveRecs.length){
+        var att = normalizeAttendance(res.attendance);
+        var srvName = (res.student && res.student.name) ? res.student.name : name;
+        if(!liveRecs.length && !(att && att.records.length)){
           gResult.hidden = true;
           gResult.innerHTML = '';
           lastLookup = null;
           fail(apiErrMsg({ error: 'NOT_FOUND' }), gPin);
           return;
         }
-        lastLookup = { name: liveRecs[0].name, pin: pin };
-        gResult.innerHTML = resultHtml(liveRecs);
+        if(liveRecs.length) srvName = liveRecs[0].name;
+        lastLookup = { name: srvName, pin: pin };
+        gResult.innerHTML = resultHtml(liveRecs, att, srvName);
         gResult.hidden = false;
         if(opts.scroll !== false) scrollToEl(gResult);
-        live(liveRecs[0].name + ' 학생 성적을 불러왔어요.');
+        live(srvName + ' 학생 성적·출결 정보를 불러왔어요.');
       });
       return;
     }
@@ -1506,10 +1910,12 @@ button:disabled{opacity:.6;cursor:default}
       return;
     }
     lastLookup = { name: recs[0].name, pin: pin };
-    gResult.innerHTML = resultHtml(recs);
+    var demoAttRecs = demoAttendanceFor(recs[0].name, pin);
+    var demoAtt = { summary: summarizeAttendance(demoAttRecs), records: demoAttRecs };
+    gResult.innerHTML = resultHtml(recs, demoAtt, recs[0].name);
     gResult.hidden = false;
     if(opts.scroll !== false) scrollToEl(gResult);
-    live(recs[0].name + ' 학생 성적을 불러왔어요.');
+    live(recs[0].name + ' 학생 성적·출결 정보를 불러왔어요.');
   }
   $('gradeLookupBtn').addEventListener('click', function(){
     doLookup(gName.value, gPin.value);
@@ -1727,11 +2133,23 @@ button:disabled{opacity:.6;cursor:default}
     adminKey = '';
     consults = [];
     liveGrades = [];
+    students = [];
+    studentsLoaded = false;
+    attRecords = [];
+    pendingMakeups = [];
+    attLoaded = false;
+    openAbsKey = '';
+    pendingArchiveKey = '';
+    attBusyKey = '';
     adminBody.hidden = true;
     adminSession.hidden = true;
     adminLoginBox.hidden = false;
     adminKeyInput.value = '';
     setErr('admin-err', '');
+    setAdminSub('consults');
+    renderRoster();
+    renderGradeStuChips();
+    renderAttendanceAll();
     updateTabDot();
     if(!silent) toast('로그아웃 되었어요.');
   }
@@ -1773,6 +2191,8 @@ button:disabled{opacity:.6;cursor:default}
       applyServerConsults(res.consults || []);
       renderConsults();
       renderGradeRecs();
+      loadStudentsLive();
+      if(adminSub === 'attend') refreshAttendance();
       toast('원장님 로그인 되었어요.');
       live('원장님 로그인 되었어요.');
     });
@@ -1787,7 +2207,539 @@ button:disabled{opacity:.6;cursor:default}
   });
   adminLogoutBtn.addEventListener('click', function(){ doAdminLogout(false); });
 
+  /* ===== 원장님 관리 : 출결·학생 명단 ===== */
+  function stuKey(s){ return normName(s.name) + '|' + String(s.last4 || ''); }
+  function attKey(r){ return normName(r.name) + '|' + String(r.last4 || ''); }
+  function compareStu(a, b){
+    try { return String(a.name).localeCompare(String(b.name), 'ko') || ((a.row || 0) - (b.row || 0)); }
+    catch(e){
+      var x = normName(a.name), y = normName(b.name);
+      return x < y ? -1 : (x > y ? 1 : 0);
+    }
+  }
+  function comparePending(a, b){
+    var x = a.makeupDate || '', y = b.makeupDate || '';
+    if(x !== y){ if(!x) return 1; if(!y) return -1; return x < y ? -1 : 1; }
+    if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return compareStu(a, b);
+  }
+  function previewStudentsAll(){
+    var stored = loadList(KEY_STUDENTS);
+    if(stored.length) return stored;
+    return DEMO_STUDENTS.map(function(s){ return Object.assign({}, s); });
+  }
+  function previewStudentsActive(){
+    return previewStudentsAll().filter(function(s){ return s.active !== 'N'; });
+  }
+  function previewAttendanceAll(){
+    var stored = loadList(KEY_ATT);
+    if(stored.length) return stored;
+    return demoAttendanceAll().map(function(r){ return Object.assign({}, r); });
+  }
+  function attRecFor(key){
+    for(var i = 0; i < attRecords.length; i++){
+      if(attKey(attRecords[i]) === key) return attRecords[i];
+    }
+    return null;
+  }
+  function upsertLocalRecord(rec){
+    if(!rec || rec.date !== attDate) return;
+    var key = attKey(rec);
+    for(var i = 0; i < attRecords.length; i++){
+      if(attKey(attRecords[i]) === key){ attRecords[i] = rec; return; }
+    }
+    attRecords.push(rec);
+  }
+  function attBtn(label, cls, pressed){
+    return '<button type="button" class="att-btn ' + cls + '" data-act="att-set" data-status="' + label + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' + label + '</button>';
+  }
+  function renderPending(){
+    var pm = pendingMakeups || [];
+    if(!pm.length){
+      pendingWrap.hidden = true;
+      pendingList.innerHTML = '';
+      return;
+    }
+    pendingWrap.hidden = false;
+    $('pendingCount').textContent = pm.length + '건';
+    pendingList.innerHTML = pm.map(function(r){
+      var meta = '결석일 ' + esc(r.date) + ' · 사유: ' + esc(r.reason || '미입력') + ' · 보강 예정일: ' + (r.makeupDate ? esc(r.makeupDate) : '<b>미정</b>');
+      return '<div class="card pending-card" data-row="' + esc(r.row) + '" data-name="' + esc(r.name) + '" data-date="' + esc(r.date) + '">' +
+        '<div class="pending-row"><div class="pending-main"><div class="pending-name">' + esc(r.name) + '</div>' +
+        '<div class="pending-meta">' + meta + '</div></div>' +
+        '<button type="button" class="pending-btn" data-act="makeup-done">보강 완료</button></div></div>';
+    }).join('');
+  }
+  function attCounts(){
+    var c = { '출석': 0, '지각': 0, '결석': 0, '보강완료': 0, '미체크': 0 };
+    var marked = {};
+    for(var i = 0; i < attRecords.length; i++){
+      var r = attRecords[i];
+      if(c[r.status] != null) c[r.status]++;
+      marked[attKey(r)] = true;
+    }
+    for(var j = 0; j < students.length; j++){
+      if(!marked[stuKey(students[j])]) c['미체크']++;
+    }
+    return c;
+  }
+  function renderAttCounts(){
+    var c = attCounts();
+    attCountPill.textContent = students.length + '명';
+    attCountRow.innerHTML =
+      '<span class="att-count c-present">출석 <b>' + c['출석'] + '</b></span>' +
+      '<span class="att-count c-late">지각 <b>' + c['지각'] + '</b></span>' +
+      '<span class="att-count c-absent">결석 <b>' + c['결석'] + '</b></span>' +
+      '<span class="att-count c-done">보강완료 <b>' + c['보강완료'] + '</b></span>' +
+      '<span class="att-count c-none">미체크 <b>' + c['미체크'] + '</b></span>';
+  }
+  function renderAttStudents(){
+    if(!students.length){
+      attStudentList.innerHTML = '';
+      attRosterEmpty.hidden = false;
+      return;
+    }
+    attRosterEmpty.hidden = true;
+    var html = '';
+    for(var idx = 0; idx < students.length; idx++){
+      var s = students[idx];
+      var key = stuKey(s);
+      var rec = attRecFor(key);
+      var st = rec ? rec.status : '';
+      var badgeCls = (st && ATT_STATUS[st]) ? ATT_STATUS[st].cls : 'b-none';
+      var badgeTxt = st || '미체크';
+      html += '<article class="card att-stu" data-idx="' + idx + '" data-key="' + esc(key) + '" data-name="' + esc(s.name) + '" data-last4="' + esc(s.last4) + '">';
+      html += '<div class="att-stu-top"><div class="att-stu-name">' + esc(s.name) + (s.grade ? '<span class="grade-pill">' + esc(s.grade) + '</span>' : '') + '</div>';
+      html += '<span class="att-badge ' + badgeCls + '" data-role="badge">' + esc(badgeTxt) + '</span></div>';
+      html += '<div class="att-stu-btns">';
+      html += attBtn('출석', 't-present', st === '출석');
+      html += attBtn('지각', 't-late', st === '지각');
+      html += attBtn('결석', 't-absent', st === '결석');
+      html += '</div>';
+      if(openAbsKey === key){
+        var reason = (rec && rec.status === '결석') ? (rec.reason || '') : '';
+        var md = (rec && rec.status === '결석') ? (rec.makeupDate || '') : '';
+        html += '<div class="att-drawer" data-role="drawer">';
+        html += '<div class="field"><label class="flabel" for="abs-reason-' + idx + '">결석 사유</label>';
+        html += '<input id="abs-reason-' + idx + '" type="text" maxlength="60" autocomplete="off" value="' + esc(reason) + '" placeholder="예: 감기, 학교 행사"></div>';
+        html += '<div class="chips" role="group" aria-label="결석 사유 빠른 선택">';
+        for(var k = 0; k < ABS_CHIPS.length; k++){
+          var ch = ABS_CHIPS[k];
+          html += '<button type="button" class="chip chip-sm" data-act="abs-chip" data-v="' + esc(ch) + '" aria-pressed="' + (reason === ch ? 'true' : 'false') + '">' + esc(ch) + '</button>';
+        }
+        html += '</div>';
+        html += '<div class="field" style="margin-top:10px"><label class="flabel" for="abs-makeup-' + idx + '">보강 예정일 <span class="opt">선택</span></label>';
+        html += '<input id="abs-makeup-' + idx + '" type="date" value="' + esc(md) + '"></div>';
+        html += '<div class="att-drawer-actions"><button type="button" class="btn-save" data-act="abs-save">결석 저장</button><button type="button" class="btn-cancel" data-act="abs-cancel">닫기</button></div>';
+        html += '</div>';
+      }
+      html += '</article>';
+    }
+    attStudentList.innerHTML = html;
+  }
+  function renderAttendanceAll(){
+    renderPending();
+    renderAttCounts();
+    renderAttStudents();
+  }
+  function renderRoster(){
+    $('rosterCount').textContent = students.length + '명';
+    if(!students.length){
+      rosterList.innerHTML = '<p class="att-empty-note">등록된 학생이 없어요. 위에서 학생을 먼저 등록해 주세요.</p>';
+      return;
+    }
+    rosterList.innerHTML = students.map(function(s, idx){
+      var key = stuKey(s);
+      var pending = pendingArchiveKey === key;
+      var html = '<div class="roster-row" data-idx="' + idx + '" data-key="' + esc(key) + '">';
+      html += '<div class="roster-row-main"><div class="roster-row-name">' + esc(s.name) + (s.grade ? ' <span class="grade-pill">' + esc(s.grade) + '</span>' : '') + '</div>';
+      html += '<div class="roster-row-sub">번호 뒤 4자리 ' + esc(s.last4) + '</div></div>';
+      if(!pending){
+        html += '<button type="button" class="mini-btn mini-ghost" data-act="archive-ask">숨김(퇴원)</button>';
+      } else {
+        html += '<div class="del-row" style="flex-basis:100%"><span>이 학생을 명단에서 숨길까요? 지난 출결·성적 기록은 그대로 남아요.</span><button type="button" class="mini-btn mini-danger" data-act="archive-yes">숨김</button><button type="button" class="mini-btn" data-act="archive-no">취소</button></div>';
+      }
+      html += '</div>';
+      return html;
+    }).join('');
+  }
+  function renderGradeStuChips(){
+    if(!students.length){ gradeStuField.hidden = true; gradeStuChips.innerHTML = ''; return; }
+    gradeStuField.hidden = false;
+    gradeStuChips.innerHTML = students.map(function(s, idx){
+      return '<button type="button" class="stu-chip" data-act="grade-pick" data-idx="' + idx + '">' + esc(s.name) + (s.grade ? ' · ' + esc(s.grade) : '') + '</button>';
+    }).join('');
+  }
+  function loadStudentsLive(cb){
+    if(!adminKey || studentsLoading) return;
+    studentsLoading = true;
+    apiPost({ action: 'list_students', adminKey: adminKey }).then(function(res){
+      studentsLoading = false;
+      if(!res || !res.ok){
+        if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+        var em = apiErrMsg(res);
+        toast(em); live(em);
+        if(cb) cb();
+        return;
+      }
+      students = (res.students || []).slice().sort(compareStu);
+      studentsLoaded = true;
+      renderRoster();
+      renderGradeStuChips();
+      renderAttendanceAll();
+      if(cb) cb();
+    });
+  }
+  function loadAttendanceLive(date){
+    if(!adminKey || attLoading) return;
+    attLoading = true;
+    apiPost({ action: 'list_attendance', adminKey: adminKey, date: date }).then(function(res){
+      attLoading = false;
+      if(!res || !res.ok){
+        if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+        var em = apiErrMsg(res);
+        toast(em); live(em);
+        return;
+      }
+      if(date !== attDate) return;   // 날짜를 바꾼 뒤 도착한 이전 응답은 버림
+      attRecords = res.records || [];
+      pendingMakeups = res.pendingMakeups || [];
+      attLoaded = true;
+      renderAttendanceAll();
+    });
+  }
+  function loadAttendancePreview(){
+    var all = previewAttendanceAll();
+    attRecords = all.filter(function(r){ return r.date === attDate; });
+    pendingMakeups = all.filter(function(r){ return r.status === '결석'; }).sort(comparePending);
+    attLoaded = true;
+    renderAttendanceAll();
+  }
+  function refreshStudents(){
+    if(IS_LIVE){ loadStudentsLive(); return; }
+    students = previewStudentsActive().slice().sort(compareStu);
+    studentsLoaded = true;
+    renderRoster();
+    renderGradeStuChips();
+    renderAttendanceAll();
+  }
+  function refreshAttendance(){
+    if(IS_LIVE){ loadAttendanceLive(attDate); }
+    else { loadAttendancePreview(); }
+  }
+  function setAdminSub(name){
+    if(name !== 'consults' && name !== 'attend' && name !== 'grades') name = 'consults';
+    adminSub = name;
+    var btns = adminSeg.querySelectorAll('.segbtn');
+    Array.prototype.forEach.call(btns, function(b){
+      var on = b.dataset.sub === name;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('sub-consults').hidden = (name !== 'consults');
+    $('sub-attend').hidden = (name !== 'attend');
+    $('sub-grades').hidden = (name !== 'grades');
+    if(name === 'attend'){
+      if(IS_LIVE){
+        loadStudentsLive();
+        refreshAttendance();
+      } else {
+        refreshStudents();
+        loadAttendancePreview();
+      }
+    } else if(name === 'grades'){
+      renderGradeStuChips();
+    }
+  }
+  adminSeg.addEventListener('click', function(e){
+    var b = e.target.closest('.segbtn');
+    if(!b) return;
+    setAdminSub(b.dataset.sub);
+  });
+
+  function saveAttendance(s, status, reason, makeupDate, memo){
+    if(attBusyKey) return;
+    var key = stuKey(s);
+    if(IS_LIVE){
+      attBusyKey = key;
+      var payload = { action: 'save_attendance', adminKey: adminKey, date: attDate, name: s.name, last4: s.last4, status: status };
+      if(reason) payload.reason = reason;
+      if(makeupDate) payload.makeupDate = makeupDate;
+      if(memo) payload.memo = memo;
+      apiPost(payload).then(function(res){
+        attBusyKey = '';
+        if(!res || !res.ok){
+          if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+          var em = apiErrMsg(res);
+          toast(em); live(em);
+          return;
+        }
+        if(res.records) attRecords = res.records;
+        if(res.pendingMakeups) pendingMakeups = res.pendingMakeups;
+        if(res.record) upsertLocalRecord(res.record);
+        openAbsKey = '';
+        renderAttendanceAll();
+        var msg = (status === '결석')
+          ? (s.name + ' 결석으로 저장했어요.' + (makeupDate ? ' (보강 예정일 ' + makeupDate + ')' : ''))
+          : (s.name + ' ' + status + ' 처리했어요.');
+        toast(msg); live(msg);
+      });
+      return;
+    }
+    // 미리보기 모드
+    var all = previewAttendanceAll();
+    var rec = null;
+    for(var i = 0; i < all.length; i++){
+      if(all[i].date === attDate && attKey(all[i]) === key){ rec = all[i]; break; }
+    }
+    var now = new Date().toISOString();
+    if(rec){
+      rec.status = status;
+      rec.reason = reason || '';
+      rec.makeupDate = makeupDate || '';
+      rec.memo = memo || rec.memo || '';
+      rec.recordedAt = now;
+    } else {
+      all.push({ id: 'att-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: attDate, name: s.name, last4: s.last4, status: status, reason: reason || '', makeupDate: makeupDate || '', memo: memo || '', recordedAt: now });
+    }
+    saveList(KEY_ATT, all);
+    openAbsKey = '';
+    loadAttendancePreview();
+    var msg2 = (status === '결석')
+      ? (s.name + ' 결석으로 저장했어요.' + (makeupDate ? ' (보강 예정일 ' + makeupDate + ')' : ''))
+      : (s.name + ' ' + status + ' 처리했어요.');
+    toast(msg2); live(msg2);
+  }
+
+  function completeMakeup(row, name, date, btn){
+    if(attBusyKey) return;
+    attBusyKey = 'mk:' + row;
+    if(btn) btn.disabled = true;
+    if(IS_LIVE){
+      apiPost({ action: 'complete_makeup', adminKey: adminKey, row: row, name: name, date: date }).then(function(res){
+        attBusyKey = '';
+        if(!res || !res.ok){
+          if(btn) btn.disabled = false;
+          if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+          var em = apiErrMsg(res);
+          toast(em); live(em);
+          if(res && (res.error === 'ROW_CHANGED' || res.error === 'ROW_NOT_FOUND')) refreshAttendance();
+          return;
+        }
+        pendingMakeups = res.pendingMakeups || [];
+        if(res.records && date === attDate) attRecords = res.records;
+        if(res.record && res.record.date === attDate) upsertLocalRecord(res.record);
+        openAbsKey = '';
+        renderAttendanceAll();
+        var msg = name + ' 보강 완료 처리했어요.';
+        toast(msg); live(msg);
+      });
+      return;
+    }
+    attBusyKey = '';
+    var all = previewAttendanceAll();
+    var target = null;
+    for(var i = 0; i < all.length; i++){
+      if(all[i].date === date && normName(all[i].name) === normName(name)){ target = all[i]; break; }
+    }
+    if(target){
+      target.status = '보강완료';
+      var ts = todayKstStr() + ' ' + new Date().toTimeString().slice(0, 5);
+      target.memo = target.memo ? (target.memo + ' [보강완료 ' + ts + ']') : ('[보강완료 ' + ts + ']');
+      saveList(KEY_ATT, all);
+    }
+    loadAttendancePreview();
+    var msg2 = name + ' 보강 완료 처리했어요.';
+    toast(msg2); live(msg2);
+  }
+
+  attStudentList.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    var art = btn.closest('.att-stu');
+    if(!art) return;
+    var idx = Number(art.dataset.idx);
+    var s = students[idx];
+    if(!s) return;
+    var act = btn.dataset.act;
+    if(act === 'att-set'){
+      var status = btn.dataset.status;
+      if(status === '결석'){
+        var key = stuKey(s);
+        openAbsKey = (openAbsKey === key) ? '' : key;
+        renderAttStudents();
+        if(openAbsKey){
+          var inp = document.getElementById('abs-reason-' + idx);
+          if(inp){ try { inp.focus({ preventScroll: true }); } catch(err){} }
+        }
+        return;
+      }
+      openAbsKey = '';
+      saveAttendance(s, status, '', '', '');
+    } else if(act === 'abs-chip'){
+      var rin = art.querySelector('input[type=text]');
+      if(rin) rin.value = btn.dataset.v;
+      var chips = art.querySelectorAll('[data-act="abs-chip"]');
+      Array.prototype.forEach.call(chips, function(c){ c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'); });
+    } else if(act === 'abs-cancel'){
+      openAbsKey = '';
+      renderAttStudents();
+    } else if(act === 'abs-save'){
+      var rInp = art.querySelector('input[type=text]');
+      var mInp = art.querySelector('input[type=date]');
+      saveAttendance(s, '결석', rInp ? rInp.value.trim() : '', mInp ? mInp.value : '', '');
+    }
+  });
+
+  pendingList.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act="makeup-done"]');
+    if(!btn) return;
+    var card = btn.closest('[data-row]');
+    if(!card) return;
+    completeMakeup(Number(card.dataset.row), card.dataset.name, card.dataset.date, btn);
+  });
+
+  attDateInput.addEventListener('change', function(){
+    var v = String(attDateInput.value || '');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    attDate = v;
+    openAbsKey = '';
+    refreshAttendance();
+  });
+
+  sPin.addEventListener('input', function(){ sPin.value = digitsOf(sPin.value).slice(0, 4); });
+  [sName, sPin, sGrade].forEach(function(x){
+    x.addEventListener('input', function(){
+      sErr.hidden = true;
+      sName.removeAttribute('aria-invalid');
+      sPin.removeAttribute('aria-invalid');
+    });
+  });
+  studentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(studentSaving) return;
+    sErr.hidden = true;
+    sName.removeAttribute('aria-invalid');
+    sPin.removeAttribute('aria-invalid');
+    var name = sName.value.trim();
+    var pin = digitsOf(sPin.value);
+    var grade = sGrade.value.trim();
+    var msg = '', bad = null;
+    if(!name){ msg = '학생 이름을 입력해 주세요.'; bad = sName; }
+    else if(pin.length !== 4){ msg = '번호 뒤 4자리를 숫자 4자리로 입력해 주세요.'; bad = sPin; }
+    if(msg){
+      sErr.textContent = msg; sErr.hidden = false;
+      if(bad){ bad.setAttribute('aria-invalid', 'true'); try { bad.focus(); } catch(err){} }
+      live(msg);
+      return;
+    }
+    if(IS_LIVE){
+      studentSaving = true;
+      var btn = $('studentAddBtn');
+      if(btn){ btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+      apiPost({ action: 'add_student', adminKey: adminKey, name: name, last4: pin, grade: grade }).then(function(res){
+        studentSaving = false;
+        if(btn){ btn.disabled = false; btn.removeAttribute('aria-busy'); }
+        if(!res || !res.ok){
+          if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+          var em = apiErrMsg(res);
+          sErr.textContent = em; sErr.hidden = false;
+          if(res && res.error === 'DUPLICATE_STUDENT') sPin.setAttribute('aria-invalid', 'true');
+          live(em);
+          return;
+        }
+        studentForm.reset();
+        var okMsg = res.reactivated ? (name + ' 학생을 다시 명단에 올렸어요.') : (name + ' 학생을 등록했어요.');
+        toast(okMsg); live(okMsg);
+        loadStudentsLive();
+      });
+      return;
+    }
+    // 미리보기 모드
+    var all = previewStudentsAll();
+    var found = -1;
+    for(var i = 0; i < all.length; i++){
+      if(normName(all[i].name) === normName(name) && String(all[i].last4) === pin){ found = i; break; }
+    }
+    if(found >= 0 && all[found].active !== 'N'){
+      sErr.textContent = apiErrMsg({ error: 'DUPLICATE_STUDENT' }); sErr.hidden = false;
+      sPin.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    if(found >= 0){
+      all[found].active = 'Y';
+      if(grade) all[found].grade = grade;
+      toast(name + ' 학생을 다시 명단에 올렸어요.');
+    } else {
+      all.push({ row: 0, createdAt: todayKstStr(), name: name, last4: pin, grade: grade, memo: '', active: 'Y' });
+      toast(name + ' 학생을 등록했어요.');
+    }
+    saveList(KEY_STUDENTS, all);
+    studentForm.reset();
+    refreshStudents();
+  });
+
+  rosterList.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    var rowEl = btn.closest('.roster-row');
+    if(!rowEl) return;
+    var s = students[Number(rowEl.dataset.idx)];
+    if(!s) return;
+    var act = btn.dataset.act;
+    if(act === 'archive-ask'){ pendingArchiveKey = stuKey(s); renderRoster(); }
+    else if(act === 'archive-no'){ pendingArchiveKey = ''; renderRoster(); }
+    else if(act === 'archive-yes'){ archiveStudent(s); }
+  });
+  function archiveStudent(s){
+    var key = stuKey(s);
+    if(IS_LIVE){
+      if(attBusyKey) return;
+      attBusyKey = 'ar:' + key;
+      apiPost({ action: 'archive_student', adminKey: adminKey, row: s.row, name: s.name, last4: s.last4 }).then(function(res){
+        attBusyKey = '';
+        if(!res || !res.ok){
+          if(res && (res.error === 'BAD_ADMIN_KEY' || res.error === 'TOO_MANY_ATTEMPTS')){ doAdminLogout(true); return; }
+          var em = apiErrMsg(res);
+          toast(em); live(em);
+          if(res && (res.error === 'ROW_CHANGED' || res.error === 'ROW_NOT_FOUND')) loadStudentsLive();
+          return;
+        }
+        pendingArchiveKey = '';
+        var okMsg = s.name + ' 학생을 명단에서 숨겼어요. 지난 기록은 그대로 남아요.';
+        toast(okMsg); live(okMsg);
+        loadStudentsLive();
+      });
+      return;
+    }
+    var all = previewStudentsAll();
+    for(var i = 0; i < all.length; i++){
+      if(stuKey(all[i]) === key){ all[i].active = 'N'; break; }
+    }
+    saveList(KEY_STUDENTS, all);
+    pendingArchiveKey = '';
+    var okMsg = s.name + ' 학생을 명단에서 숨겼어요. 지난 기록은 그대로 남아요.';
+    toast(okMsg); live(okMsg);
+    refreshStudents();
+  }
+
+  gradeStuChips.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act="grade-pick"]');
+    if(!b) return;
+    var s = students[Number(b.dataset.idx)];
+    if(!s) return;
+    aName.value = s.name;
+    aPin.value = s.last4;
+    aErr.hidden = true;
+    aName.removeAttribute('aria-invalid');
+    aPin.removeAttribute('aria-invalid');
+    toast(s.name + ' 학생 정보를 채웠어요.');
+    try { aExam.focus(); } catch(err){}
+  });
+
   /* ===== 초기화 (저장된 값을 다시 쓰지 않음) ===== */
+  attDateInput.value = attDate;
+  setAdminSub('consults');
   applyMode();
   updateTabDot();
 })();
