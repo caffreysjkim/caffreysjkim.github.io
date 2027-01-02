@@ -130,6 +130,17 @@
           return `<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(l.label || l.url)}</a></li>`;
         }).join("")}</ul>`;
       }
+      if (block.type === "video") {
+        const videoId = String(block.videoId || "");
+        if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return "";
+        const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&playsinline=1`;
+        const href = /^https?:\/\//.test(block.url || "") ? block.url : "";
+        const cap = block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : "";
+        const link = href
+          ? `<a class="video-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(block.linkLabel || "YouTube에서 보기")} ↗</a>`
+          : "";
+        return `<figure class="article-video"><div class="video-frame"><iframe src="${src}" title="${esc(block.title || "YouTube Shorts")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>${cap}${link}</figure>`;
+      }
       if (block.type === "image") {
         const cap = block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : "";
         return `<figure class="article-figure"><img src="${esc(block.src)}" alt="${esc(block.alt)}" loading="lazy">${cap}</figure>`;
